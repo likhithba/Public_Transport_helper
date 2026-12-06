@@ -1,0 +1,20 @@
+schema: spec-driven
+
+context: |
+  BITS WILP Conversational AI, Assignment 1 Phase I, Group 87, project P38 (Public Transport Journey Helper).
+  Python 3.10+, Streamlit, SQLite (stdlib sqlite3), pandas, pytest. Must run on Windows 11 with no paid API key.
+  All transport data is SYNTHETIC and must stay labelled as demonstration data; never claim live BMTC/Metro data.
+  Phase I scope is L1-L3 + L4 (tool calling) + L5 (memory). Do not implement or claim L9-L16 features.
+  Every transport fact shown to a user must come from a tool result; never invent times, fares or routes.
+  Academic integrity: each member implements, tests and commits their own change from their own GitHub account.
+  Never fabricate test results, screenshots, commit IDs or video timestamps.
+  Team: Keshav Kumar Kashyap (transport data, routes, schedules), Likhith B A (coordinator, orchestration, UI),
+  Nishtala Mythili (memory, SQLite), Ramesh Chaudhary (validation, NLU, testing).
+
+rules:
+  proposal:
+    - Name the owning member and the files the change may touch
+    - State what is out of scope
+  tasks:
+    - Break tasks into chunks of at most 2 hours
+    - End every change with the shared contribution tasks (review, declaration, report text, video, viva)

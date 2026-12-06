@@ -16,7 +16,7 @@ git config --global user.email "your-github-email@example.com"
 ```powershell
 cd C:\dev\Group_87_P38_Public_Transport_Helper
 git init -b main
-git add .gitignore requirements.txt .env.example README.md STREAM_LINK.txt docs/problem_statement.md docs/architecture.md docs/diagrams docs/git_plan.md
+git add .gitignore requirements.txt .env.example README.md STREAM_LINK.txt docs/problem_statement.md docs/architecture.md docs/diagrams docs/git_plan.md openspec
 git commit -m "Project scaffold: README, requirements, problem statement and architecture (P38)"
 git remote add origin https://github.com/<likhith-account>/BITS_Group87_P38_Public_Transport_Journey_Helper.git
 git push -u origin main
@@ -42,6 +42,15 @@ python -m pytest -q          # after integration all tests must pass
 git commit -m "<message>"
 git push
 ```
+
+## 2b. Likhith: shared LLM contract (right after the imports)
+```powershell
+git pull
+git add src/llm_types.py tests/test_llm_types.py
+git commit -m "Add shared LLM contract (LLMClient, FakeLLM, NLUResult) for NVIDIA parser work"
+git push
+```
+Then everyone runs `git pull` and works on their branch from `openspec/changes/<their change>/tasks.md`.
 
 ## 3. Reviews, evidence, report
 * Each member adds `docs/reviews/<name>_review.md` (cross-module review, Appendix A) in **their own commit**.
