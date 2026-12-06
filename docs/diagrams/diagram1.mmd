@@ -1,0 +1,34 @@
+flowchart LR
+    U(["User"]) --> UI["Streamlit UI (app.py) / CLI (cli.py)"]
+    UI --> CM["ConversationManager<br/>per-turn orchestrator"]
+
+    subgraph CORE ["L1-L3 Conversation core"]
+        CM --> IV["Input validation<br/>validators.validate_user_input"]
+        IV --> EE["EntityExtractor<br/>stops, time, preferences"]
+        IV --> IC["IntentClassifier<br/>weighted rules"]
+        EE --> DM["DialogueManager<br/>slot filling + decision engine"]
+        IC --> DM
+        DM --> RG["ResponseGenerator<br/>templates + output validation"]
+    end
+
+    subgraph L4 ["L4 Tool calling"]
+        TR["ToolRegistry<br/>schema check, execute, time, log"]
+        TR --> RS["RouteService<br/>find_routes, compare_routes, resolve_stop"]
+        TR --> SS["ScheduleService<br/>find_trips"]
+        TR --> VT["Validators<br/>validate_preference, validate_departure_time"]
+    end
+
+    subgraph L5 ["L5 Persistent memory"]
+        MM["MemoryManager"]
+        DB[("SQLite<br/>sessions, messages,<br/>journey_state, journey_history,<br/>tool_calls")]
+        MM <--> DB
+    end
+
+    DM -- "READ state" --> MM
+    DM -- "intent-driven calls" --> TR
+    TR -- "audit log" --> MM
+    RS --> CSV[("Synthetic CSV dataset<br/>stops, routes, route_stops, trips")]
+    SS --> CSV
+    RG --> CM
+    CM -- "WRITE state + messages" --> MM
+    CM --> UI

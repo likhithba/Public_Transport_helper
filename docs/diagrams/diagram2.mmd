@@ -1,0 +1,38 @@
+flowchart TD
+    A["User message"] --> B{"validate_user_input<br/>empty / too long / no content?"}
+    B -- invalid --> E0["Controlled error reply"]
+    B -- ok --> C["Normalise text"]
+    C --> D["EntityExtractor: stops, unknown places,<br/>time + depart/arrive, mode, optimise"]
+    D --> F[("READ journey_state<br/>from SQLite")]
+    F --> G["IntentClassifier<br/>(uses awaiting slot from state)"]
+    G --> H{"Intent"}
+    H -- greeting/help --> R0["Template reply"]
+    H -- unsupported --> R1["Refuse: booking, live data, weather"]
+    H -- recall_journey --> R2[("READ journey_history")]
+    H -- new_journey --> R3[("archive + reset journey_state")]
+    H -- "plan / provide_info / modify /<br/>next / alternatives / set_preference" --> M["Merge entities into frame (copy)"]
+    M --> V{"Validate frame<br/>unknown stop? same stop?<br/>tool: validate_departure_time<br/>tool: validate_preference"}
+    V -- "error, nothing changed" --> E1["Explain error, keep old context"]
+    V -- ok --> S{"Required slots<br/>source, destination, time?"}
+    S -- missing --> Q["Ask clarification<br/>set awaiting = slot"]
+    S -- complete --> T1["tool: find_routes"]
+    T1 -- "0 options" --> E2["No route for mode<br/>(check other modes)"]
+    T1 --> T2["tool: find_trips"]
+    T2 -- "0 trips" --> E3["No service at that time<br/>+ first departure"]
+    T2 --> OV["Output validation<br/>validate_itinerary"]
+    OV --> T3["tool: compare_routes<br/>(or sort by departure for 'next')"]
+    T3 --> RG["ResponseGenerator<br/>ranked options + disclaimer"]
+    RG --> W[("WRITE journey_state,<br/>journey_history, messages")]
+    Q --> W
+    E1 --> W
+    E2 --> W
+    E3 --> W
+    R0 --> W
+    R1 --> W
+    R2 --> W
+    R3 --> W
+    E0 --> W
+    W --> Z["Reply to user"]
+    T1 -. "every call logged" .-> TL[("tool_calls")]
+    T2 -.-> TL
+    T3 -.-> TL
