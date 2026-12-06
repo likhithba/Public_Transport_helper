@@ -1,0 +1,58 @@
+"""Route tool tests (Member 1)."""
+import pytest
+
+
+def test_resolve_exact_and_alias(routes):
+    assert routes.resolve_stop("Majestic").stop_id == "MAJ"
+    assert routes.resolve_stop("ecity").stop_id == "ECY"
+    assert routes.resolve_stop("KBS").stop_id == "MAJ"
+
+
+def test_resolve_typo_and_unknown(routes):
+    m = routes.resolve_stop("whitfield")
+    assert m.stop_id == "WHF" and m.score < 1.0
+    assert routes.resolve_stop("Mars") is None
+
+
+def test_direct_route_has_intermediate_stops(routes):
+    opts = routes.find_routes("MAJ", "ECY")
+    direct = [o for o in opts if o["transfers"] == 0]
+    assert direct and direct[0]["legs"][0]["route_short"] == "B101"
+    assert "Jayanagar" in direct[0]["legs"][0]["intermediate_stops"]
+
+
+def test_transfer_routes_found(routes):
+    opts = routes.find_routes("HSR", "WHF")
+    assert opts and all(o["transfers"] == 1 for o in opts)
+    for o in opts:
+        assert o["legs"][0]["to_stop"] == o["legs"][1]["from_stop"]
+
+
+def test_mode_filter(routes):
+    for o in routes.find_routes("MAJ", "WHF", mode="metro"):
+        assert all(l["mode"] == "metro" for l in o["legs"])
+
+
+def test_no_route_in_mode(routes):
+    assert routes.find_routes("HEB", "AIR", mode="metro") == []
+
+
+def test_reverse_direction(routes):
+    assert routes.find_routes("ECY", "MAJ")
+
+
+def test_unknown_stop_raises(routes):
+    with pytest.raises(ValueError):
+        routes.find_routes("XXX", "MAJ")
+
+
+def test_compare_routes_orders(routes, schedules):
+    its = schedules.find_trips(routes.find_routes("MAJ", "ECY"), 8 * 60 + 30)
+    cheap = routes.compare_routes([dict(i) for i in its], "cheapest")
+    assert [i["fare"] for i in cheap] == sorted(i["fare"] for i in cheap)
+    fast = routes.compare_routes([dict(i) for i in its], "fastest")
+    assert [i["arrive_min"] for i in fast] == sorted(i["arrive_min"] for i in fast)
+    few = routes.compare_routes([dict(i) for i in its], "fewest_transfers")
+    assert few[0]["transfers"] == 0
+    with pytest.raises(ValueError):
+        routes.compare_routes(its, "scenic")
