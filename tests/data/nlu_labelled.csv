@@ -2,13 +2,13 @@ utterance,awaiting,intent,source,destination,time_min,time_type,mode,optimise,no
 I need to go from Majestic to Electronic City,,plan_journey,MAJ,ECY,,,,,fresh
 Book a trip starting at Indiranagar heading to Whitefield,,plan_journey,IND,WHF,,,,,fresh
 How do I reach Airport from Hebbal,,plan_journey,HEB,AIR,,,,,fresh
-Looking for a ride from Koramangala to MG Road at 9 am,,plan_journey,KOR,MGR,540,depart_after,,,fresh
+Looking for a ride from Koramangala to MG Road at 9 am,,plan_journey,KOR,MGR,540,depart,,,fresh
 Take me from Jayanagar to Silk Board,,plan_journey,JAY,SLK,,,,,fresh
-Travel from BTM Layout to HSR Layout at 10:30 am,,plan_journey,BTM,HSR,630,depart_after,,,fresh
+Travel from BTM Layout to HSR Layout at 10:30 am,,plan_journey,BTM,HSR,630,depart,,,fresh
 Get me from Yeshwanthpur to KR Puram,,plan_journey,YPR,KRP,,,,,fresh
-I want to commute from Banashankari to Lalbagh at 8 am,,plan_journey,BSK,LAL,480,depart_after,,,fresh
+I want to commute from Banashankari to Lalbagh at 8 am,,plan_journey,BSK,LAL,480,depart,,,fresh
 Route from Bommanahalli to Marathahalli,,plan_journey,BOM,MAR,,,,,fresh
-Plan a journey from MG Road to Airport by 6 pm,,plan_journey,MGR,AIR,1080,arrive_by,,,fresh
+Plan a journey from MG Road to Airport by 6 pm,,plan_journey,MGR,AIR,1080,arrive,,,fresh
 Start a fresh trip,,new_journey,,,,,,,fresh
 Clear everything and begin a new journey,,new_journey,,,,,,,fresh
 Reset my trip details,,new_journey,,,,,,,fresh
@@ -17,13 +17,13 @@ Show my last journey,,recall_journey,,,,,,,fresh
 Remind me where I went earlier,,recall_journey,,,,,,,fresh
 Change destination to Whitefield,,modify_journey,,WHF,,,,,fresh
 Actually make the starting point Hebbal,,modify_journey,HEB,,,,,,fresh
-What if I depart at 11 am instead,,modify_journey,,,660,depart_after,,,fresh
-Update arrival time to 5 pm,,modify_journey,,,1020,arrive_by,,,fresh
+What if I depart at 11 am instead,,modify_journey,,,660,depart,,,fresh
+Update arrival time to 5 pm,,modify_journey,,,1020,arrive,,,fresh
 Show me other route options,,alternatives,,,,,,,fresh
 Are there any alternative ways to get there,,alternatives,,,,,,,fresh
-When is the next bus,,next_departure,,,,depart_after,bus,,fresh
-Show the next metro leaving now,,next_departure,,,480,depart_after,metro,,fresh
-Find the next departure from Silk Board to Electronic City,,next_departure,SLK,ECY,,depart_after,,,fresh
+When is the next bus,,next_departure,,,,depart,bus,,fresh
+Show the next metro leaving now,,next_departure,,,480,depart,metro,,fresh
+Find the next departure from Silk Board to Electronic City,,next_departure,SLK,ECY,,depart,,,fresh
 I prefer metro only,,set_preference,,,,,metro,,fresh
 Show me the cheapest route,,set_preference,,,,,,cheapest,fresh
 I want the fastest option,,set_preference,,,,,,fastest,fresh
@@ -37,30 +37,30 @@ Order me a cab to Mysuru,,unsupported,,,,,,,fresh
 To Whitefield from MG Road,,plan_journey,MGR,WHF,,,,,hard
 Reaching Airport starting at Majestic,,plan_journey,MAJ,AIR,,,,,hard
 From majestik to whitefeild,,plan_journey,MAJ,WHF,,,,,hard
-Trip from e-city to btm at 4,,plan_journey,ECY,BTM,960,depart_after,,,hard
-Need to reach krishnarajapuram from kempegowda bus station by 6,,plan_journey,MAJ,KRP,1080,arrive_by,,,hard
+Trip from e-city to btm at 4,,plan_journey,ECY,BTM,960,depart,,,hard
+Need to reach krishnarajapuram from kempegowda bus station by 6,,plan_journey,MAJ,KRP,1080,arrive,,,hard
 Metro from indira nagar to m g road cheapest,,plan_journey,IND,MGR,,,metro,cheapest,hard
-Fastest bus from silkboard to marthahalli at 7:30 am,,plan_journey,SLK,MAR,450,depart_after,bus,fastest,hard
-Switch destination to koramangala and leave at 9:15 am,,modify_journey,,KOR,555,depart_after,,,hard
+Fastest bus from silkboard to marthahalli at 7:30 am,,plan_journey,SLK,MAR,450,depart,bus,fastest,hard
+Switch destination to koramangala and leave at 9:15 am,,modify_journey,,KOR,555,depart,,,hard
 Whitefield,destination,provide_info,,WHF,,,,,hard
-9:30 am,time,provide_info,,,570,depart_after,,,hard
+9:30 am,time,provide_info,,,570,depart,,,hard
 From Majestic to Mysore Palace,,plan_journey,MAJ,,,,,,hard
 Take me from Hebbal to Electronic City with fewest transfers,,plan_journey,HEB,ECY,,,,fewest_transfers,hard
-Can we go via metro instead at 2 pm,,modify_journey,,,840,depart_after,metro,,hard
+Can we go via metro instead at 2 pm,,modify_journey,,,840,depart,metro,,hard
 What is the weather in Bengaluru today,,unsupported,,,,,,,hard
-Next bus from kbs to kia,,next_departure,MAJ,AIR,,depart_after,bus,,hard
+Next bus from kbs to kia,,next_departure,MAJ,AIR,,depart,bus,,hard
 I want to travel from Lalbagh to Yeshwanthpur,,plan_journey,LAL,YPR,,,,,holdout
-Commute from HSR Layout to Indiranagar at 8:30 am,,plan_journey,HSR,IND,510,depart_after,,,holdout
-Get me to Bommanahalli from Jayanagar by 7 pm,,plan_journey,JAY,BOM,1140,arrive_by,,,holdout
+Commute from HSR Layout to Indiranagar at 8:30 am,,plan_journey,HSR,IND,510,depart,,,holdout
+Get me to Bommanahalli from Jayanagar by 7 pm,,plan_journey,JAY,BOM,1140,arrive,,,holdout
 Let us start over with a new journey,,new_journey,,,,,,,holdout
 Tell me my last planned route,,recall_journey,,,,,,,holdout
 Change my origin to Banashankari,,modify_journey,BSK,,,,,,holdout
-Modify time to 10 am,,modify_journey,,,600,depart_after,,,holdout
+Modify time to 10 am,,modify_journey,,,600,depart,,,holdout
 Any other routes available,,alternatives,,,,,,,holdout
-Next available bus from Marathahalli to KR Puram,,next_departure,MAR,KRP,,depart_after,bus,,holdout
+Next available bus from Marathahalli to KR Puram,,next_departure,MAR,KRP,,depart,bus,,holdout
 Only show metro routes please,,set_preference,,,,,metro,,holdout
 Give me the fastest way,,set_preference,,,,,,fastest,holdout
 Good morning,,greeting,,,,,,,holdout
 How does this bot work,,help,,,,,,,holdout
-To Koramangala from Hebbal at 3,,plan_journey,HEB,KOR,900,depart_after,,,holdout
+To Koramangala from Hebbal at 3,,plan_journey,HEB,KOR,900,depart,,,holdout
 Book a train ticket to Chennai,,unsupported,,,,,,,holdout
