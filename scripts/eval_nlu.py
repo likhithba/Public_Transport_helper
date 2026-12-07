@@ -67,7 +67,7 @@ def evaluate_rules(rows: list[dict], split_filter: str | None = None) -> dict:
         awaiting = row["awaiting"].strip() or None
 
         t0 = time.perf_counter()
-        entities = extractor.extract(text)
+        entities = extractor.extract(text, awaiting)
         intent_res = classifier.classify(text, entities, awaiting)
         latencies_ms.append((time.perf_counter() - t0) * 1000.0)
 
