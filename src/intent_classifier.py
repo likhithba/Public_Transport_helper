@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from .entity_extractor import Entities, normalise
 
 INTENT_RULES: dict[str, list[tuple[str, float]]] = {
-    "new_journey": [(r"\b(new (journey|trip|search)|start over|start again|reset|clear (it|everything|the trip)|plan another|another journey|forget (it|this))\b", 3.0)],
+    "new_journey": [(r"\b((new|fresh) (journey|trip|search)|start (a )?(new|fresh) (journey|trip)|start over|start again|reset|clear (it|everything|the trip)|plan another|another journey|forget (it|this))\b", 3.0)],
     "recall_journey": [(r"\b(last|previous|earlier|old) (journey|trip|search|route)\b", 3.0),
                        (r"\bwhat (was|is) my (journey|trip|destination|source|plan)\b", 3.0),
                        (r"\b(remind me|where was i going|what did i (ask|search)|my trip so far|current (journey|trip)|journey details|what do you (know|remember))\b", 2.5),
@@ -31,8 +31,8 @@ INTENT_RULES: dict[str, list[tuple[str, float]]] = {
                      (r"\b(bus|metro) (from|to)\b", 1.5)],
     "greeting": [(r"^(hi|hello|hey|namaste|good (morning|afternoon|evening))\b", 2.0),
                  (r"\b(thanks|thank you|bye|goodbye)\b", 2.0)],
-    "help": [(r"\b(help|what can you do|how does this work|which stops|list (of )?stops|supported (stops|places))\b", 3.0)],
-    "unsupported": [(r"\b(book|booking|buy|pay|payment|ticket|pass)\b", 3.0),
+    "help": [(r"\b(help|what can you do|how does this work|which stops|what stops|stops do you support|list (of )?stops|supported (stops|places))\b", 3.0)],
+    "unsupported": [(r"\b(buy|pay|payment|ticket|pass|book (a |my )?(ticket|pass|cab|taxi|flight|train))\b", 3.0),
                     (r"\b(weather|cab|taxi|uber|ola|auto rickshaw|flight|train to (delhi|mumbai|chennai))\b", 3.0),
                     (r"\b(live|real ?time|delay|delayed|traffic|crowd(ed)?|gps|track)\b", 3.0)],
 }
@@ -55,7 +55,7 @@ class IntentClassifier:
         scores = {name: sum(w for rx, w in pats if rx.search(t)) for name, pats in self.rules.items()}
 
         # entity evidence
-        if entities.has_location() or entities.unknown_locations:
+        if (entities.has_location() or entities.unknown_locations) and scores["next_departure"] < 2.5:
             scores["plan_journey"] += 1.5
         if (entities.mode or entities.optimise) and not entities.has_location():
             scores["set_preference"] += 2.0

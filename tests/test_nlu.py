@@ -45,3 +45,16 @@ def test_nlu_labelled_csv_schema():
         if row["time_min"]:
             val = int(row["time_min"])
             assert 0 <= val < 1440, f"Row {idx}: time_min out of range ({val})"
+
+def test_regression_pattern_1_intent_rules():
+    from src.entity_extractor import EntityExtractor
+    from src.intent_classifier import IntentClassifier
+    from src.route_service import TransportData, DEFAULT_DATA_DIR
+    data = TransportData(DEFAULT_DATA_DIR)
+    ext = EntityExtractor(data.alias_to_stop, data.stop_names)
+    clf = IntentClassifier()
+
+    assert clf.classify("Book a trip starting at Indiranagar heading to Whitefield", ext.extract("Book a trip starting at Indiranagar heading to Whitefield")).intent == "plan_journey"
+    assert clf.classify("Start a fresh trip", ext.extract("Start a fresh trip")).intent == "new_journey"
+    assert clf.classify("What stops do you support", ext.extract("What stops do you support")).intent == "help"
+    assert clf.classify("Next bus from kbs to kia", ext.extract("Next bus from kbs to kia")).intent == "next_departure"
