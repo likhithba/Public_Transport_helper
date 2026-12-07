@@ -2,17 +2,17 @@
   "dev": {
     "total": 50,
     "intent_acc": 92.0,
-    "exact_frame_acc": 70.0,
+    "exact_frame_acc": 84.0,
     "slot_acc": {
       "source": 100.0,
       "destination": 95.7,
       "time_min": 100.0,
-      "time_type": 37.5,
+      "time_type": 66.7,
       "mode": 87.5,
       "optimise": 100.0
     },
-    "median_ms": 0.51,
-    "p95_ms": 1.15,
+    "median_ms": 0.48,
+    "p95_ms": 1.57,
     "failures": [
       {
         "row": 3,
@@ -31,72 +31,6 @@
         },
         "reasons": [
           "intent_mismatch (plan_journey -> unsupported)"
-        ]
-      },
-      {
-        "row": 5,
-        "note": "fresh",
-        "utterance": "Looking for a ride from Koramangala to MG Road at 9 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "KOR",
-          "destination": "MGR",
-          "time_min": 540,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "KOR",
-          "destination": "MGR",
-          "time_min": 540
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
-        "row": 7,
-        "note": "fresh",
-        "utterance": "Travel from BTM Layout to HSR Layout at 10:30 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "BTM",
-          "destination": "HSR",
-          "time_min": 630,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "BTM",
-          "destination": "HSR",
-          "time_min": 630
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
-        "row": 9,
-        "note": "fresh",
-        "utterance": "I want to commute from Banashankari to Lalbagh at 8 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "BSK",
-          "destination": "LAL",
-          "time_min": 480,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "BSK",
-          "destination": "LAL",
-          "time_min": 480
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
         ]
       },
       {
@@ -168,28 +102,6 @@
         ]
       },
       {
-        "row": 40,
-        "note": "hard",
-        "utterance": "Trip from e-city to btm at 4",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "ECY",
-          "destination": "BTM",
-          "time_min": 960,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "ECY",
-          "destination": "BTM",
-          "time_min": 960
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
         "row": 41,
         "note": "hard",
         "utterance": "Need to reach krishnarajapuram from kempegowda bus station by 6",
@@ -214,32 +126,6 @@
         ]
       },
       {
-        "row": 43,
-        "note": "hard",
-        "utterance": "Fastest bus from silkboard to marthahalli at 7:30 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "SLK",
-          "destination": "MAR",
-          "time_min": 450,
-          "time_type": "depart",
-          "mode": "bus",
-          "optimise": "fastest"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "SLK",
-          "destination": "MAR",
-          "time_min": 450,
-          "mode": "bus",
-          "optimise": "fastest"
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
         "row": 45,
         "note": "hard",
         "utterance": "Whitefield",
@@ -253,44 +139,6 @@
         },
         "reasons": [
           "stop_extraction_or_direction"
-        ]
-      },
-      {
-        "row": 46,
-        "note": "hard",
-        "utterance": "9:30 am",
-        "awaiting": "time",
-        "expected": {
-          "intent": "provide_info",
-          "time_min": 570,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "provide_info",
-          "time_min": 570
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
-        "row": 49,
-        "note": "hard",
-        "utterance": "Can we go via metro instead at 2 pm",
-        "awaiting": null,
-        "expected": {
-          "intent": "modify_journey",
-          "time_min": 840,
-          "time_type": "depart",
-          "mode": "metro"
-        },
-        "predicted": {
-          "intent": "modify_journey",
-          "time_min": 840,
-          "mode": "metro"
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
         ]
       },
       {
@@ -321,40 +169,18 @@
   "holdout": {
     "total": 15,
     "intent_acc": 80.0,
-    "exact_frame_acc": 53.3,
+    "exact_frame_acc": 73.3,
     "slot_acc": {
       "source": 100.0,
       "destination": 100.0,
       "time_min": 100.0,
-      "time_type": 20.0,
+      "time_type": 50.0,
       "mode": 66.7,
       "optimise": 100.0
     },
-    "median_ms": 0.49,
-    "p95_ms": 0.97,
+    "median_ms": 0.47,
+    "p95_ms": 0.93,
     "failures": [
-      {
-        "row": 3,
-        "note": "holdout",
-        "utterance": "Commute from HSR Layout to Indiranagar at 8:30 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "HSR",
-          "destination": "IND",
-          "time_min": 510,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "HSR",
-          "destination": "IND",
-          "time_min": 510
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
       {
         "row": 6,
         "note": "holdout",
@@ -368,24 +194,6 @@
         },
         "reasons": [
           "intent_mismatch (recall_journey -> plan_journey)"
-        ]
-      },
-      {
-        "row": 8,
-        "note": "holdout",
-        "utterance": "Modify time to 10 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "modify_journey",
-          "time_min": 600,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "modify_journey",
-          "time_min": 600
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
         ]
       },
       {
@@ -427,28 +235,6 @@
         ]
       },
       {
-        "row": 15,
-        "note": "holdout",
-        "utterance": "To Koramangala from Hebbal at 3",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "HEB",
-          "destination": "KOR",
-          "time_min": 900,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "HEB",
-          "destination": "KOR",
-          "time_min": 900
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
         "row": 16,
         "note": "holdout",
         "utterance": "Book a train ticket to Chennai",
@@ -469,17 +255,17 @@
   "all": {
     "total": 65,
     "intent_acc": 89.2,
-    "exact_frame_acc": 66.2,
+    "exact_frame_acc": 81.5,
     "slot_acc": {
       "source": 100.0,
       "destination": 96.4,
       "time_min": 100.0,
-      "time_type": 33.3,
+      "time_type": 63.6,
       "mode": 81.8,
       "optimise": 100.0
     },
     "median_ms": 0.47,
-    "p95_ms": 1.05,
+    "p95_ms": 0.94,
     "failures": [
       {
         "row": 3,
@@ -498,72 +284,6 @@
         },
         "reasons": [
           "intent_mismatch (plan_journey -> unsupported)"
-        ]
-      },
-      {
-        "row": 5,
-        "note": "fresh",
-        "utterance": "Looking for a ride from Koramangala to MG Road at 9 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "KOR",
-          "destination": "MGR",
-          "time_min": 540,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "KOR",
-          "destination": "MGR",
-          "time_min": 540
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
-        "row": 7,
-        "note": "fresh",
-        "utterance": "Travel from BTM Layout to HSR Layout at 10:30 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "BTM",
-          "destination": "HSR",
-          "time_min": 630,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "BTM",
-          "destination": "HSR",
-          "time_min": 630
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
-        "row": 9,
-        "note": "fresh",
-        "utterance": "I want to commute from Banashankari to Lalbagh at 8 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "BSK",
-          "destination": "LAL",
-          "time_min": 480,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "BSK",
-          "destination": "LAL",
-          "time_min": 480
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
         ]
       },
       {
@@ -635,28 +355,6 @@
         ]
       },
       {
-        "row": 40,
-        "note": "hard",
-        "utterance": "Trip from e-city to btm at 4",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "ECY",
-          "destination": "BTM",
-          "time_min": 960,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "ECY",
-          "destination": "BTM",
-          "time_min": 960
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
         "row": 41,
         "note": "hard",
         "utterance": "Need to reach krishnarajapuram from kempegowda bus station by 6",
@@ -681,32 +379,6 @@
         ]
       },
       {
-        "row": 43,
-        "note": "hard",
-        "utterance": "Fastest bus from silkboard to marthahalli at 7:30 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "SLK",
-          "destination": "MAR",
-          "time_min": 450,
-          "time_type": "depart",
-          "mode": "bus",
-          "optimise": "fastest"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "SLK",
-          "destination": "MAR",
-          "time_min": 450,
-          "mode": "bus",
-          "optimise": "fastest"
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
         "row": 45,
         "note": "hard",
         "utterance": "Whitefield",
@@ -720,44 +392,6 @@
         },
         "reasons": [
           "stop_extraction_or_direction"
-        ]
-      },
-      {
-        "row": 46,
-        "note": "hard",
-        "utterance": "9:30 am",
-        "awaiting": "time",
-        "expected": {
-          "intent": "provide_info",
-          "time_min": 570,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "provide_info",
-          "time_min": 570
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
-        "row": 49,
-        "note": "hard",
-        "utterance": "Can we go via metro instead at 2 pm",
-        "awaiting": null,
-        "expected": {
-          "intent": "modify_journey",
-          "time_min": 840,
-          "time_type": "depart",
-          "mode": "metro"
-        },
-        "predicted": {
-          "intent": "modify_journey",
-          "time_min": 840,
-          "mode": "metro"
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
         ]
       },
       {
@@ -784,28 +418,6 @@
         ]
       },
       {
-        "row": 53,
-        "note": "holdout",
-        "utterance": "Commute from HSR Layout to Indiranagar at 8:30 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "HSR",
-          "destination": "IND",
-          "time_min": 510,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "HSR",
-          "destination": "IND",
-          "time_min": 510
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
-        ]
-      },
-      {
         "row": 56,
         "note": "holdout",
         "utterance": "Tell me my last planned route",
@@ -818,24 +430,6 @@
         },
         "reasons": [
           "intent_mismatch (recall_journey -> plan_journey)"
-        ]
-      },
-      {
-        "row": 58,
-        "note": "holdout",
-        "utterance": "Modify time to 10 am",
-        "awaiting": null,
-        "expected": {
-          "intent": "modify_journey",
-          "time_min": 600,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "modify_journey",
-          "time_min": 600
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
         ]
       },
       {
@@ -874,28 +468,6 @@
         },
         "reasons": [
           "intent_mismatch (help -> out_of_scope)"
-        ]
-      },
-      {
-        "row": 65,
-        "note": "holdout",
-        "utterance": "To Koramangala from Hebbal at 3",
-        "awaiting": null,
-        "expected": {
-          "intent": "plan_journey",
-          "source": "HEB",
-          "destination": "KOR",
-          "time_min": 900,
-          "time_type": "depart"
-        },
-        "predicted": {
-          "intent": "plan_journey",
-          "source": "HEB",
-          "destination": "KOR",
-          "time_min": 900
-        },
-        "reasons": [
-          "time_or_time_type_parsing"
         ]
       },
       {
