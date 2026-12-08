@@ -56,3 +56,31 @@ def test_compare_routes_orders(routes, schedules):
     assert few[0]["transfers"] == 0
     with pytest.raises(ValueError):
         routes.compare_routes(its, "scenic")
+
+
+def test_get_route_details_returns_route_information(routes):
+    result = routes.get_route_details("B107")
+
+    assert result is not None
+    assert result["route_short"] == "B107"
+    assert result["route_name"] == "Hosa Road - Bommasandra via Electronic City"
+    assert result["mode"] == "bus"
+
+    # Verify schedule details
+    assert result["first_departure"] == "06:00"
+    assert result["last_departure"] == "21:00"
+    assert result["headway_min"] == 20
+
+    # Verify fare information
+    assert result["fare_rule"]["base_fare"] == 10
+    assert result["fare_rule"]["fare_per_stop"] == 5
+
+    # Verify both directions and their stops
+    assert len(result["directions"]) == 2
+    assert all(len(direction["stops"]) == 3 for direction in result["directions"])
+
+
+def test_get_route_details_unknown_route_returns_none(routes):
+    assert routes.get_route_details("INVALID") is None
+
+
