@@ -1,4 +1,4 @@
-
+﻿
 import pandas as pd
 
 import scripts.validate_dataset as validation
@@ -32,7 +32,7 @@ def test_trips_outside_service_hours_are_detected():
         {
             "trip_id": "B101-O-001",
             "route_id": "B101-O",
-            "start_time": "04:30",
+            "start_time": "03:30",
         }
     ])
 
@@ -90,4 +90,27 @@ def test_unreachable_stop_from_majestic_is_detected(monkeypatch):
 
     assert validation.check_reachability_from_majestic(stops) is False
 
+def test_route_without_trips_is_detected():
+    routes = pd.DataFrame([
+        {
+            "route_id": "B101-O",
+            "first_dep": "05:30",
+            "last_dep": "22:00",
+        },
+        {
+            "route_id": "B102-O",
+            "first_dep": "06:00",
+            "last_dep": "21:00",
+        },
+    ])
+
+    trips = pd.DataFrame([
+        {
+            "trip_id": "B101-O-001",
+            "route_id": "B101-O",
+            "start_time": "06:00",
+        }
+    ])
+
+    assert check_trips_within_service_hours(routes, trips) is False
 

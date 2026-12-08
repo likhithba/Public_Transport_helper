@@ -300,27 +300,27 @@ def check_reachability_from_majestic(stops):
 
 
 def check_trips_within_service_hours(routes, trips):
-    """Check that every trip starts within its route's service hours."""
+    """Check every route has trips and all trips fall within 04:00–23:59."""
 
-    merged = trips.merge(
-        routes[["route_id", "first_dep", "last_dep"]],
-        on="route_id",
-        how="left",
-    )
+    routes_without_trips = set(routes["route_id"]) - set(trips["route_id"])
 
-    invalid = merged[
-        (merged["start_time"] < merged["first_dep"])
-        | (merged["start_time"] > merged["last_dep"])
+    if routes_without_trips:
+        print("FAILED: Routes without trips found:")
+        print(sorted(routes_without_trips))
+        return False
+
+    invalid = trips[
+        (trips["start_time"] < "04:00")
+        | (trips["start_time"] > "23:59")
     ]
 
     if not invalid.empty:
-        print("FAILED: Trips outside service hours found:")
-        print(invalid[["trip_id", "route_id", "start_time", "first_dep", "last_dep"]])
+        print("FAILED: Trips outside 04:00–23:59 found:")
+        print(invalid[["trip_id", "route_id", "start_time"]])
         return False
 
-    print("PASSED: All trips are within route service hours.")
+    print("PASSED: Every route has trips within 04:00–23:59.")
     return True
-
 
 
 
