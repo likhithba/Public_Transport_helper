@@ -182,30 +182,50 @@ class RouteService:
             best["reason"] = reason
         return ranked
 
-    def get_route_details(self, route_id: str) -> dict:
-        """Return detailed information about a route."""
+    def get_route_details(self, route_short: str) -> Optional[dict]:
+        """Return detailed information about a route using its short ID."""
 
-        if route_id not in self.data.route_info:
-            raise ValueError(f"unknown route id: {route_id}")
-
-        info = self.data.route_info[route_id]
-        sequence = self.data.route_seq[route_id]
-
-        stops = [
-            {
-                "stop_id": stop_id,
-                "stop_name": self.data.stop_names[stop_id],
-                "offset_min": offset_min,
-            }
-            for stop_id, offset_min in sequence
+        matching_routes = self.data.routes[
+            self.data.routes["route_short"] == route_short
         ]
 
+        if matching_routes.empty:
+            return None
+
+        directions = []
+
+        for _, route in matching_routes.iterrows():
+            route_id = route["route_id"]
+
+            stops = [
+                {
+                    "stop_id": stop_id,
+                    "stop_name": self.data.stop_names[stop_id],
+                    "offset_min": offset_min,
+                }
+                for stop_id, offset_min in self.data.route_seq[route_id]
+            ]
+
+            directions.append({
+                "route_id": route_id,
+                "direction": route["direction"],
+                "stops": stops,
+            })
+
+        first_route = matching_routes.iloc[0]
+
         return {
-            "route_id": route_id,
-            "route_short": info["route_short"],
-            "route_name": info["route_name"],
-            "mode": info["mode"],
-            "stops": stops,
+            "route_short": route_short,
+            "route_name": first_route["route_name"],
+            "mode": first_route["mode"],
+            "first_departure": first_route["first_dep"],
+            "last_departure": first_route["last_dep"],
+            "headway_min": int(first_route["headway_min"]),
+            "fare_rule": {
+                "base_fare": int(first_route["fare_base"]),
+                "fare_per_stop": int(first_route["fare_per_stop"]),
+            },
+            "directions": directions,
         }
 
-    
+        

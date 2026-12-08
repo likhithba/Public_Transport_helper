@@ -2,11 +2,13 @@
 
 from pathlib import Path
 import pandas as pd
+from src.route_service import RouteService, TransportData
 
 
 # Locate the project and data folders
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
+EVIDENCE_DIR = ROOT_DIR / "evidence"
 
 
 def load_dataset():
@@ -132,6 +134,38 @@ def check_duplicate_trip_ids(trips):
     print("PASSED: All trip IDs are unique.")
     return True
 
+def check_unique_stop_aliases(stops):
+    """Check whether an alias is assigned to more than one stop."""
+
+    alias_to_stops = {}
+
+    for _, row in stops.iterrows():
+        aliases = str(row["aliases"]).split("|")
+
+        for alias in aliases:
+            alias = alias.strip().lower()
+
+            if not alias:
+                continue
+
+            alias_to_stops.setdefault(alias, []).append(row["stop_id"])
+
+    duplicates = {
+        alias: stop_ids
+        for alias, stop_ids in alias_to_stops.items()
+        if len(stop_ids) > 1
+    }
+
+    if duplicates:
+        print("FAILED: Duplicate stop aliases found:")
+        for alias, stop_ids in duplicates.items():
+            print(f"{alias}: {stop_ids}")
+        return False
+
+    print("PASSED: All stop aliases are unique.")
+    return True
+
+
 def check_valid_stop_sequences(route_stops):
     """Check that each route has consecutive stop sequence numbers starting at 0."""
 
@@ -156,6 +190,138 @@ def check_valid_stop_sequences(route_stops):
 
     print("PASSED: All routes have consecutive stop sequences starting at 0.")
     return True
+
+
+def check_increasing_offsets(route_stops):
+    """Check that stop offsets strictly increase along each route."""
+
+    failed_routes = []
+
+    for route_id, group in route_stops.groupby("route_id"):
+        ordered = group.sort_values("stop_seq")
+        offsets = ordered["offset_min"].tolist()
+
+        if any(
+            offsets[i] >= offsets[i + 1]
+            for i in range(len(offsets) - 1)
+        ):
+            failed_routes.append({
+                "route_id": route_id,
+                "offsets": offsets,
+            })
+
+    if failed_routes:
+        print("FAILED: Non-increasing route offsets found:")
+        for route in failed_routes:
+            print(route)
+        return False
+
+    print("PASSED: Route offsets strictly increase.")
+    return True
+
+def check_inbound_routes_reverse_outbound(routes, route_stops):
+    """Check that inbound stop order reverses outbound stop order."""
+
+    failed_routes = []
+
+    for route_short in routes["route_short"].unique():
+        matching = routes[routes["route_short"] == route_short]
+
+        outbound = matching[matching["direction"] == "outbound"]
+        inbound = matching[matching["direction"] == "inbound"]
+
+        if len(outbound) != 1 or len(inbound) != 1:
+            failed_routes.append(
+                f"{route_short}: missing or duplicate direction"
+            )
+            continue
+
+        outbound_id = outbound.iloc[0]["route_id"]
+        inbound_id = inbound.iloc[0]["route_id"]
+
+        outbound_stops = (
+            route_stops[route_stops["route_id"] == outbound_id]
+            .sort_values("stop_seq")["stop_id"]
+            .tolist()
+        )
+
+        inbound_stops = (
+            route_stops[route_stops["route_id"] == inbound_id]
+            .sort_values("stop_seq")["stop_id"]
+            .tolist()
+        )
+
+        if inbound_stops != list(reversed(outbound_stops)):
+            failed_routes.append(route_short)
+
+    if failed_routes:
+        print("FAILED: Inbound routes do not reverse outbound routes:")
+        for route in failed_routes:
+            print(route)
+        return False
+
+    print("PASSED: All inbound routes reverse outbound routes.")
+    return True
+
+def check_reachability_from_majestic(stops):
+    """Check whether every stop is reachable from Majestic."""
+
+    data = TransportData(DATA_DIR)
+    route_service = RouteService(data)
+
+    source = "MAJ"
+    unreachable = []
+
+    for destination in stops["stop_id"]:
+        if destination == source:
+            continue
+
+        try:
+            routes = route_service.find_routes(
+                source=source,
+                destination=destination,
+                mode="any",
+                max_transfers=1,
+            )
+
+            if not routes:
+                unreachable.append(destination)
+
+        except ValueError:
+            unreachable.append(destination)
+
+    if unreachable:
+        print("FAILED: Stops unreachable from Majestic:")
+        print(unreachable)
+        return False
+
+    print("PASSED: All stops are reachable from Majestic.")
+    return True
+
+
+def check_trips_within_service_hours(routes, trips):
+    """Check that every trip starts within its route's service hours."""
+
+    merged = trips.merge(
+        routes[["route_id", "first_dep", "last_dep"]],
+        on="route_id",
+        how="left",
+    )
+
+    invalid = merged[
+        (merged["start_time"] < merged["first_dep"])
+        | (merged["start_time"] > merged["last_dep"])
+    ]
+
+    if not invalid.empty:
+        print("FAILED: Trips outside service hours found:")
+        print(invalid[["trip_id", "route_id", "start_time", "first_dep", "last_dep"]])
+        return False
+
+    print("PASSED: All trips are within route service hours.")
+    return True
+
+
 
 
 def calculate_network_coverage(stops, route_stops):
@@ -192,6 +358,52 @@ def calculate_network_coverage(stops, route_stops):
 
     return coverage_percentage
 
+def write_validation_report(checks, coverage, stops, route_stops):
+    """Write dataset validation results to a Markdown report."""
+
+    EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+
+    total_stops = stops["stop_id"].nunique()
+    served_stop_ids = set(route_stops["stop_id"].unique())
+    served_stops = len(set(stops["stop_id"]) & served_stop_ids)
+
+    passed = sum(result for _, result in checks)
+    total = len(checks)
+
+    report = [
+        "# Dataset Validation Report",
+        "",
+        "## Summary",
+        "",
+        f"- Total stops: {total_stops}",
+        f"- Stops served by routes: {served_stops}",
+        f"- Stop coverage: {coverage:.2f}%",
+        f"- Integrity checks passed: {passed}/{total}",
+        "",
+        "## Integrity Check Results",
+        "",
+        "| Validation | Result |",
+        "|---|---|",
+    ]
+
+    for name, result in checks:
+        status = "PASSED" if result else "FAILED"
+        report.append(f"| {name} | {status} |")
+
+    report.extend([
+        "",
+        "## Overall Status",
+        "",
+        "All dataset integrity checks passed."
+        if passed == total
+        else "Some dataset integrity checks failed.",
+    ])
+
+    report_path = EVIDENCE_DIR / "dataset_validation.md"
+    report_path.write_text("\n".join(report), encoding="utf-8")
+
+    print(f"\nEvidence report saved: {report_path}")
+
 def main():
     """Run all dataset integrity and network coverage checks."""
 
@@ -202,6 +414,9 @@ def main():
     checks = [
         ("Unique stop IDs",
          check_duplicate_stop_ids(stops)),
+
+        ("Unique stop aliases",
+         check_unique_stop_aliases(stops)),
 
         ("Unique route IDs",
          check_duplicate_route_ids(routes)),
@@ -223,11 +438,25 @@ def main():
 
         ("Consecutive stop sequences",
          check_valid_stop_sequences(route_stops)),
+
+        ("Increasing route offsets",
+         check_increasing_offsets(route_stops)),
+
+        ("Trips within service hours",
+         check_trips_within_service_hours(routes, trips)),
+
+        ("Inbound routes reverse outbound",
+         check_inbound_routes_reverse_outbound(routes, route_stops)),
+
+        ("Reachability from Majestic",
+         check_reachability_from_majestic(stops)),
     ]
 
     print("\n========== NETWORK COVERAGE ==========\n")
 
     coverage = calculate_network_coverage(stops, route_stops)
+
+    write_validation_report(checks, coverage, stops, route_stops)
 
     print("\n========== FINAL SUMMARY ==========\n")
 

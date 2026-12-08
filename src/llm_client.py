@@ -28,6 +28,7 @@ class NvidiaLLMClient(LLMClient):
             self._client = OpenAI(
                 api_key=self.api_key,
                 base_url=self.base_url,
+                timeout=float(os.getenv("LLM_TIMEOUT_S", "15")),
             )
 
     def available(self) -> bool:

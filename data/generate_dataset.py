@@ -90,9 +90,16 @@ def build() -> dict[str, int]:
         for d, seq in directions.items():
             variant = f"{rid}-{d}"
             routes_rows.append({
-                "route_id": variant, "route_short": rid, "route_name": name,
+                "route_id": variant,
+                "route_short": rid,
+                "route_name": name,
                 "direction": "outbound" if d == "O" else "inbound",
-                "mode": mode, "fare_base": base, "fare_per_stop": per_stop,
+                "mode": mode,
+                "fare_base": base,
+                "fare_per_stop": per_stop,
+                "first_dep": first,
+                "last_dep": last,
+                "headway_min": headway,
             })
             for seq_no, (sid, off) in enumerate(seq):
                 rs_rows.append({"route_id": variant, "stop_seq": seq_no,

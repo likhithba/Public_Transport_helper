@@ -1,21 +1,21 @@
-route_id,route_short,route_name,direction,mode,fare_base,fare_per_stop
-B101-O,B101,Majestic - Electronic City (via Jayanagar),outbound,bus,10,4
-B101-I,B101,Majestic - Electronic City (via Jayanagar),inbound,bus,10,4
-B102-O,B102,Majestic - Whitefield (via MG Road),outbound,bus,10,5
-B102-I,B102,Majestic - Whitefield (via MG Road),inbound,bus,10,5
-B103-O,B103,Majestic - Airport Express,outbound,bus,50,30
-B103-I,B103,Majestic - Airport Express,inbound,bus,50,30
-B104-O,B104,Silk Board - KR Puram (Outer Ring Road),outbound,bus,10,5
-B104-I,B104,Silk Board - KR Puram (Outer Ring Road),inbound,bus,10,5
-B105-O,B105,Banashankari - Electronic City (via Koramangala),outbound,bus,10,4
-B105-I,B105,Banashankari - Electronic City (via Koramangala),inbound,bus,10,4
-B106-O,B106,Yeshwanthpur - HSR Layout (via Majestic),outbound,bus,10,4
-B106-I,B106,Yeshwanthpur - HSR Layout (via Majestic),inbound,bus,10,4
-M1-O,M1,Metro Purple Line (simulated),outbound,metro,10,6
-M1-I,M1,Metro Purple Line (simulated),inbound,metro,10,6
-M2-O,M2,Metro Green Line (simulated),outbound,metro,10,6
-M2-I,M2,Metro Green Line (simulated),inbound,metro,10,6
-M3-O,M3,Metro Yellow Line (simulated),outbound,metro,10,7
-M3-I,M3,Metro Yellow Line (simulated),inbound,metro,10,7
-B107-O,B107,Hosa Road - Bommasandra via Electronic City,outbound,bus,10,5
-B107-I,B107,Hosa Road - Bommasandra via Electronic City,inbound,bus,10,5
+route_id,route_short,route_name,direction,mode,fare_base,fare_per_stop,first_dep,last_dep,headway_min
+B101-O,B101,Majestic - Electronic City (via Jayanagar),outbound,bus,10,4,05:30,22:00,20
+B101-I,B101,Majestic - Electronic City (via Jayanagar),inbound,bus,10,4,05:30,22:00,20
+B102-O,B102,Majestic - Whitefield (via MG Road),outbound,bus,10,5,05:45,22:15,15
+B102-I,B102,Majestic - Whitefield (via MG Road),inbound,bus,10,5,05:45,22:15,15
+B103-O,B103,Majestic - Airport Express,outbound,bus,50,30,05:00,22:30,30
+B103-I,B103,Majestic - Airport Express,inbound,bus,50,30,05:00,22:30,30
+B104-O,B104,Silk Board - KR Puram (Outer Ring Road),outbound,bus,10,5,06:00,21:30,20
+B104-I,B104,Silk Board - KR Puram (Outer Ring Road),inbound,bus,10,5,06:00,21:30,20
+B105-O,B105,Banashankari - Electronic City (via Koramangala),outbound,bus,10,4,06:00,21:00,30
+B105-I,B105,Banashankari - Electronic City (via Koramangala),inbound,bus,10,4,06:00,21:00,30
+B106-O,B106,Yeshwanthpur - HSR Layout (via Majestic),outbound,bus,10,4,06:15,21:45,25
+B106-I,B106,Yeshwanthpur - HSR Layout (via Majestic),inbound,bus,10,4,06:15,21:45,25
+M1-O,M1,Metro Purple Line (simulated),outbound,metro,10,6,05:00,23:00,10
+M1-I,M1,Metro Purple Line (simulated),inbound,metro,10,6,05:00,23:00,10
+M2-O,M2,Metro Green Line (simulated),outbound,metro,10,6,05:00,23:00,10
+M2-I,M2,Metro Green Line (simulated),inbound,metro,10,6,05:00,23:00,10
+M3-O,M3,Metro Yellow Line (simulated),outbound,metro,10,7,05:30,22:30,12
+M3-I,M3,Metro Yellow Line (simulated),inbound,metro,10,7,05:30,22:30,12
+B107-O,B107,Hosa Road - Bommasandra via Electronic City,outbound,bus,10,5,06:00,21:00,20
+B107-I,B107,Hosa Road - Bommasandra via Electronic City,inbound,bus,10,5,06:00,21:00,20
