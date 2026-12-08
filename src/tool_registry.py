@@ -60,6 +60,9 @@ class ToolRegistry:
         def find_routes(source: str, destination: str, mode: str = "any"):
             return r.find_routes(source, destination, mode)
 
+        def get_route_details(route_short: str):
+            return r.get_route_details(route_short)
+
         def find_trips(options: list, time_min: int, time_type: str = "depart"):
             return s.find_trips(options, time_min, time_type)
 
@@ -75,6 +78,9 @@ class ToolRegistry:
             return {"ok": res.ok, "value": res.value, "error": res.error}
 
         specs = [
+            ToolSpec("get_route_details","Get route details, schedule, fare rule and stops using route short ID",
+                     {"route_short": str},
+                     ("route_short",), get_route_details,),
             ToolSpec("resolve_stop", "Map a place name (with typos) to a stop id",
                      {"name": str}, ("name",), resolve_stop),
             ToolSpec("find_routes", "Direct and 1-transfer route options between two stops",
@@ -97,6 +103,52 @@ class ToolRegistry:
         return [{"name": t.name, "description": t.description,
                  "parameters": {k: v.__name__ for k, v in t.params.items()},
                  "required": list(t.required)} for t in self.tools.values()]
+
+    
+    def to_openai_tools(self) -> list[dict]:
+        """Return registered tools in OpenAI-compatible function format."""
+
+        type_mapping = {
+            str: "string",
+            int: "integer",
+            float: "number",
+            bool: "boolean",
+            list: "array",
+            dict: "object",
+        }
+
+        openai_tools = []
+
+        for tool in self.tools.values():
+            properties = {}
+
+            for param_name, param_type in tool.params.items():
+                properties[param_name] = {
+                    "type": type_mapping[param_type]
+                }
+
+                # Lists contain structured data such as route options.
+                if param_type is list:
+                    properties[param_name]["items"] = {
+                        "type": "object"
+                    }
+
+            openai_tools.append({
+                "type": "function",
+                "function": {
+                    "name": tool.name,
+                    "description": tool.description,
+                    "parameters": {
+                        "type": "object",
+                        "properties": properties,
+                        "required": list(tool.required),
+                        "additionalProperties": False,
+                    },
+                },
+            })
+
+        return openai_tools
+
 
     # ------------------------------------------------------------ execution
     def start_turn(self) -> None:

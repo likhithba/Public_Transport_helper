@@ -1,4 +1,9 @@
-# Python 3.10 - 3.13 tested. No paid APIs, no API keys, no GPU.
+
+# Python 3.10 - 3.13 tested.
+# NVIDIA API uses the OpenAI-compatible SDK.
+# The application works without an NVIDIA API key in rules mode.
+
 pandas>=2.0
 streamlit>=1.32
 pytest>=7.4
+openai>=1.0.0
