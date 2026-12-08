@@ -56,3 +56,17 @@ def test_compare_routes_orders(routes, schedules):
     assert few[0]["transfers"] == 0
     with pytest.raises(ValueError):
         routes.compare_routes(its, "scenic")
+
+def test_get_route_details_returns_route_information(routes):
+    result = routes.get_route_details("B107-O")
+
+    assert result is not None
+    assert result["route_id"] == "B107-O"
+    assert result["route_short"] == "B107"
+    assert result["mode"] == "bus"
+    assert len(result["stops"]) == 3
+
+def test_get_route_details_unknown_route_raises(routes):
+    with pytest.raises(ValueError, match="unknown route id"):
+        routes.get_route_details("INVALID")
+

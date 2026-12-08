@@ -37,6 +37,8 @@ STOPS = [
     ("BSK", "Banashankari", "banashankari"),
     ("KOR", "Koramangala", "koramangala"),
     ("YPR", "Yeshwanthpur", "yeshwanthpur|yeshwantpur|yesvantpur"),
+    ("HOS", "Hosa Road", "hosa road|hosa road bangalore"),
+    ("BOM2", "Bommasandra", "bommasandra|bommasandra bangalore"),
 ]
 
 # route_id, name, mode, fare_base, fare_per_stop, first_dep, last_dep, headway_min,
@@ -60,6 +62,8 @@ ROUTES = [
      [("YPR", 0), ("MAJ", 10), ("JAY", 20), ("BSK", 26)]),
     ("M3", "Metro Yellow Line (simulated)", "metro", 10, 7, "05:30", "22:30", 12,
      [("JAY", 0), ("BTM", 5), ("SLK", 10), ("ECY", 28)]),
+    ("B107", "Hosa Road - Bommasandra via Electronic City", "bus", 10, 5, "06:00", "21:00", 20,
+     [("HOS", 0), ("ECY", 20), ("BOM2", 45)]),
 ]
 
 

@@ -17,3 +17,5 @@ M2-O,M2,Metro Green Line (simulated),outbound,metro,10,6
 M2-I,M2,Metro Green Line (simulated),inbound,metro,10,6
 M3-O,M3,Metro Yellow Line (simulated),outbound,metro,10,7
 M3-I,M3,Metro Yellow Line (simulated),inbound,metro,10,7
+B107-O,B107,Hosa Road - Bommasandra via Electronic City,outbound,bus,10,5
+B107-I,B107,Hosa Road - Bommasandra via Electronic City,inbound,bus,10,5

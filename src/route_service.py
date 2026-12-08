@@ -181,3 +181,31 @@ class RouteService:
             }[optimise]
             best["reason"] = reason
         return ranked
+
+    def get_route_details(self, route_id: str) -> dict:
+        """Return detailed information about a route."""
+
+        if route_id not in self.data.route_info:
+            raise ValueError(f"unknown route id: {route_id}")
+
+        info = self.data.route_info[route_id]
+        sequence = self.data.route_seq[route_id]
+
+        stops = [
+            {
+                "stop_id": stop_id,
+                "stop_name": self.data.stop_names[stop_id],
+                "offset_min": offset_min,
+            }
+            for stop_id, offset_min in sequence
+        ]
+
+        return {
+            "route_id": route_id,
+            "route_short": info["route_short"],
+            "route_name": info["route_name"],
+            "mode": info["mode"],
+            "stops": stops,
+        }
+
+    
