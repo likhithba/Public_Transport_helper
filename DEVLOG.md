@@ -1,6 +1,6 @@
 # Development log
 
-## 2026-11-30: Stage 1–6 initial build (with help of an AI assistant)
+## 2026-11-30: Stage 1–6 initial build (AI-assisted, Claude)
 * Read the assignment brief (docx). Confirmed P38 = ((5007+5017+5082+5931) mod 50) + 1 = 38.
   L-mapping from brief: L1–L3 core, L4 tools, L5 memory, L6 semantic retrieval, L7–L8 grounded RAG. Selected L4 + L5.
 * Environment check: Python 3.10.12, git 2.34, pandas 2.3.3 available; installed streamlit 1.65 and pytest 9.2.
@@ -21,7 +21,7 @@
 * Members review/own modules, write review artifacts, commit under own identities.
 * Capture Streamlit screenshots on Windows; write report PDF; record video.
 
-## 2026-11-30: Stage 7–10 (with help of an AI assistant)
+## 2026-11-30: Stage 7–10 (AI-assisted, Claude)
 * Coordinator ran the app on Windows 11: pytest 51 passed; Streamlit UC1 output matched the expected timetable values.
 * Captured 10 UI screenshots from the real app (Playwright + headless Chrome). Real server restart test:
   killed Streamlit, restarted, reopened ?session=shot-uc3 → previous journey recalled from SQLite.
