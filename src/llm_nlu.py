@@ -130,6 +130,10 @@ def parse(
         return _fallback_to_rules(text, extractor, classifier, awaiting, "invalid_json", latency)
 
     intent = data.get("intent")
+    if not isinstance(intent, str):  # list/object/number/null: never trust it (review: PR #5)
+        return _fallback_to_rules(
+            text, extractor, classifier, awaiting, f"bad_type:intent={type(intent).__name__}", latency
+        )
     if intent not in ALLOWED_INTENTS:
         return _fallback_to_rules(text, extractor, classifier, awaiting, f"unknown_intent:{intent}", latency)
 

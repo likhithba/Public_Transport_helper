@@ -1,6 +1,8 @@
 """NLU_MODE wiring tests (Likhith, change likhith-llm-integration). FakeLLM only - no network."""
 import json
 
+import pytest
+
 from src.conversation_manager import ConversationManager
 from src.llm_types import FakeLLM
 
@@ -84,3 +86,12 @@ def test_wrongly_typed_field_falls_back_to_rules(tmp_path):
     assert r.nlu_source == "rules" and r.fallback_reason.startswith("bad_type:destination")
     assert r.state["destination"] == "WHF"          # rules recovered what the model mangled
     assert cm.memory.get_llm_calls("s")[0]["used_fallback"] == 1
+
+
+@pytest.mark.parametrize("bad_intent", [["plan_journey"], {"name": "plan_journey"}, 5, None, True])
+def test_non_string_intent_falls_back_to_rules(tmp_path, bad_intent):
+    bad = json.dumps({"intent": bad_intent, "source": "Majestic", "destination": "Whitefield", "time": "9 am"})
+    cm = ConversationManager(tmp_path / "i.db", nlu_mode="llm", llm_client=FakeLLM([bad]))
+    r = cm.handle("s", "Majestic to Whitefield at 9 am")          # must not raise
+    assert r.nlu_source == "rules" and r.fallback_reason.startswith("bad_type:intent")
+    assert r.action == "results"
