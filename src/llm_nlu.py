@@ -133,6 +133,15 @@ def parse(
     if intent not in ALLOWED_INTENTS:
         return _fallback_to_rules(text, extractor, classifier, awaiting, f"unknown_intent:{intent}", latency)
 
+    # Every slot must be a string or null; a wrongly typed value (number, list, object, bool)
+    # means the model ignored the schema, so the whole answer is distrusted (review: PR #5).
+    for key in ("source", "destination", "time", "time_type", "mode", "optimise"):
+        value = data.get(key)
+        if value is not None and not isinstance(value, str):
+            return _fallback_to_rules(
+                text, extractor, classifier, awaiting, f"bad_type:{key}={type(value).__name__}", latency
+            )
+
     rs = route_service or _get_route_service()
     entities = Entities()
 

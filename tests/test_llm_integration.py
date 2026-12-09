@@ -75,3 +75,12 @@ def test_rules_mode_uses_awaiting_slot(tmp_path):
     cm.handle("s", "I need to go to Whitefield")          # bot now awaits the source
     r = cm.handle("s", "Majestic")
     assert r.state["source"] == "MAJ" and r.state["destination"] == "WHF"
+
+
+def test_wrongly_typed_field_falls_back_to_rules(tmp_path):
+    bad = json.dumps({"intent": "plan_journey", "source": "Majestic", "destination": ["Whitefield"], "time": 9})
+    cm = ConversationManager(tmp_path / "h.db", nlu_mode="llm", llm_client=FakeLLM([bad]))
+    r = cm.handle("s", "Majestic to Whitefield at 9 am")
+    assert r.nlu_source == "rules" and r.fallback_reason.startswith("bad_type:destination")
+    assert r.state["destination"] == "WHF"          # rules recovered what the model mangled
+    assert cm.memory.get_llm_calls("s")[0]["used_fallback"] == 1

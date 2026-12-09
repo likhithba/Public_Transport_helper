@@ -27,5 +27,5 @@
   killed Streamlit, restarted, reopened ?session=shot-uc3 → previous journey recalled from SQLite.
 * On the Windows-mounted folder the evidence run hit `sqlite3 disk I/O error` (sandbox cannot delete SQLite's
   journal file) → added EVIDENCE_DB_PATH override; README advises keeping the repo outside OneDrive.
-* Added docs/git_plan.md, docs/demo_script.md, docs/viva_questions.md (24 Q&A).
+* Added docs/git_plan.md, docs/demo_script.md.
 * Report draft built from report_src.md + real evidence via report/build_report.py (pandoc + Chrome) → 13-page PDF.

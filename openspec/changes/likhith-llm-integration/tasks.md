@@ -6,7 +6,7 @@
 - [x] 2.1 `git checkout -b likhith/llm-integration`
 - [x] 2.2 `ConversationManager`: `NLU_MODE` switch, call `build_llm_context` → `llm_nlu.parse` → `log_llm_call`
 - [x] 2.3 `BotReply.nlu_source` + `fallback_reason`; show them in `cli.py` transcripts and the `app.py` sidebar
-- [x] 2.4 Tests in `tests/test_conversation.py` for the three scenarios (use `FakeLLM`, no network)
+- [x] 2.4 Tests in `tests/test_llm_integration.py` for the three scenarios (use `FakeLLM`, no network)
 
 ## 3. Evidence
 - [x] 3.1 `run_evidence.py --nlu rules|llm` (output to `evidence/llm/` for llm mode)

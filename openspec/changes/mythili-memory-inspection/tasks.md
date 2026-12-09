@@ -32,4 +32,3 @@
 - [x] 7.1 Cross-module review of `src/route_service.py` + `src/schedule_service.py` → `docs/reviews/mythili_review.md`
 - [ ] 7.2 `docs/contrib/mythili.md`: report paragraph, challenge resolved in your own words, commit IDs, your individual AI-use declaration _(drafted; still to fill in: commit ids, "what I changed/verified myself", signature)_
 - [ ] 7.3 Rehearse your video segment (≈3 min: schema incl. `llm_calls`, inspector live, Streamlit restart + recall, your tests)
-- [ ] 7.4 Answer viva Q17–20 out loud without notes; add 3 more questions about your new code (incl. the LLM context) to `docs/contrib/mythili.md` _(Q25–Q28 written with answers; the out-loud rehearsal is still mine to do)_
