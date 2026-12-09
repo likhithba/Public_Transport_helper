@@ -43,6 +43,26 @@ st.warning("All routes, timings and fares are **simulated demonstration data**, 
 with st.sidebar:
     st.subheader("Session")
     st.code(sid)
+
+    # Every stored session (MemoryManager.list_sessions), so an earlier conversation can be
+    # reopened from the UI instead of editing the ?session= URL by hand. Switching only
+    # changes the query parameter - the conversation itself is read back from SQLite.
+    stored = cm.memory.list_sessions()
+    if not any(s["session_id"] == sid for s in stored):      # brand-new, not yet written
+        stored.insert(0, {"session_id": sid, "turns": 0, "last_active": ""})
+
+    def _session_label(session_id: str) -> str:
+        row = next(s for s in stored if s["session_id"] == session_id)
+        when = row["last_active"][5:16].replace("T", " ") if row["last_active"] else "new"
+        return f"{session_id} · {row['turns']} turn(s) · {when}"
+
+    ids = [s["session_id"] for s in stored]
+    picked = st.selectbox("Resume a session", ids, index=ids.index(sid),
+                          format_func=_session_label)
+    if picked != sid:
+        st.query_params["session"] = picked
+        st.rerun()
+
     c1, c2 = st.columns(2)
     if c1.button("New journey"):
         cm.handle(sid, "start a new journey")

@@ -7,6 +7,11 @@ messages         full user/assistant turn history
 journey_state    current trip context (slots as JSON) per session  -> L5 working memory
 journey_history  snapshot of every journey for which results were shown -> L5 episodic memory
 tool_calls       audit log of every tool invocation                 -> L4 evidence
+llm_calls        audit log of every NVIDIA LLM call (model, latency, fallback) -> LLM evidence
+
+Every statement uses ``CREATE ... IF NOT EXISTS`` and the whole schema is replayed by
+``get_connection``, so a database file created before a table was added keeps its rows and
+simply gains the new table on the next open.
 """
 from __future__ import annotations
 
@@ -53,9 +58,25 @@ CREATE TABLE IF NOT EXISTS tool_calls (
     latency_ms   REAL NOT NULL,
     ts           TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS llm_calls (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id    TEXT NOT NULL,
+    turn          INTEGER NOT NULL,
+    model         TEXT NOT NULL,
+    ok            INTEGER NOT NULL,
+    latency_ms    REAL NOT NULL,
+    used_fallback INTEGER NOT NULL,
+    error         TEXT,
+    ts            TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS idx_messages_session ON messages(session_id, turn);
 CREATE INDEX IF NOT EXISTS idx_tool_calls_session ON tool_calls(session_id, turn);
+CREATE INDEX IF NOT EXISTS idx_llm_calls_session ON llm_calls(session_id, turn);
 """
+
+
+#: every table that holds per-session data, in a safe delete order (children before parents)
+SESSION_TABLES = ("messages", "journey_state", "journey_history", "tool_calls", "llm_calls")
 
 
 def get_connection(db_path: Path | str = DEFAULT_DB_PATH) -> sqlite3.Connection:
