@@ -70,11 +70,17 @@ returned 1 instead of explaining that `--export` needs a session. I had put the
 unreachable. `test_export_without_session_is_rejected` failed on the exit code, which is
 exactly why I asserted the code and not just the output.
 
-## 3. Commits
+## 3. Commit IDs on `mythili/memory-inspection`
 
-| Commit | Message |
-|---|---|
-| _fill in after pushing_ | Add session management, memory inspector, LLM context and benchmark |
+- `d62b8b3` — Add session management, memory inspector, LLM context and benchmark
+  (`src/memory_manager.py`, `database/database.py`, `scripts/inspect_memory.py`,
+  `scripts/memory_benchmark.py`, the three test files, both evidence reports, the
+  cross-module review and this document)
+- `27e4679` — Add a session picker to the Streamlit sidebar (`app.py`, `tests/test_ui.py`;
+  outside this change's declared scope, kept separate so it can be dropped on its own)
+
+Raised as PR #4 (`mythili/memory-inspection` → `main`), branched from `main` @ `49bbc42`
+after the NLU merge (#2).
 
 ## 4. Viva questions on my new code
 
