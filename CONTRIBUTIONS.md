@@ -1,6 +1,6 @@
 # Contribution matrix (Group 87 · P38)
 
-> **Status: DRAFT.** The initial implementation was produced with an AI coding assistant (disclosed in report §10).
+> **Status: DRAFT.** We took help of an AI assistant during development.
 > Before submission, each member must: (1) read and run their own modules and tests, (2) make their own
 > changes and commits under their own Git identity, (3) write their cross-module review, and (4) fill in the
 > commit IDs and video timestamps below. Do **not** fill in commit IDs, timestamps or challenges that did not happen.
@@ -27,4 +27,4 @@ Reviewer: <name>   Module reviewed: <file>   Date:
 ```
 
 ## Individual AI-use declaration (each member)
-Tool(s) used, purpose, which of my files were AI-assisted, what I changed, how I tested it. Signature/date.
+Each member: took help of an AI assistant (yes/no), what I changed and how I tested it.

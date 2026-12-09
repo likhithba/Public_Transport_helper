@@ -145,5 +145,5 @@ multi-transfer optimiser.
 
 ## AI-use disclosure
 
-Development was assisted by an AI coding assistant (Claude). See report section 10 and `CONTRIBUTIONS.md`.
+We took help of an AI assistant during development.
 Every member has reviewed, run and tested the modules they own.

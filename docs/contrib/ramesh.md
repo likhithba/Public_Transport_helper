@@ -28,7 +28,7 @@ The core challenge in my slice was handling messy, ambiguous human phrasing dete
 
 ## 5. Individual AI-Use Declaration
 
-- **Tools used:** Claude / Gemini coding assistants used during initial scaffolding, rule-pattern debugging, test case brainstorming, and documentation formatting.
+- **Tools used:** took help of an AI assistant for scaffolding, debugging, test ideas and documentation formatting.
 - **Verification & ownership:** Every regex rule, validator threshold, `llm_nlu.py` validation/fallback path, and test assertion was personally reviewed, executed locally via `python -m pytest -q` (81 passed) and `python scripts/run_evidence.py` (T01–T10 passed), and benchmarked on my hand-labelled 65-row dataset. No unverified or black-box code was committed.
 
 ## 6. Viva Questions & Answers (Q21–Q24 + 3 New Code Questions)

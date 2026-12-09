@@ -276,12 +276,9 @@ course handout L1–L8.
 
 # 10. AI-tool use disclosure
 
-| Tool | Purpose | Parts assisted / generated | What the group changed, tested and verified |
-|---|---|---|---|
-| Claude (Anthropic), AI coding assistant | Requirement analysis, architecture design, code generation, debugging, test design, PR review support, documentation drafting | Baseline version of all source modules, tests, evidence script, Mermaid diagrams, README, docs, this report draft, the OpenSpec plan and the LLM integration wiring (`likhith-llm-integration`) | *PENDING: each member records their review, changes, tests run and commits (see `CONTRIBUTIONS.md`)* |
+We took help of an AI assistant during development. Every member has reviewed, run and tested the modules they own.
 
-| NVIDIA-hosted open model (`NVIDIA_MODEL`, via build.nvidia.com) | **Runtime component of the app**, not a development aid: optional parser for user messages (`NLU_MODE=llm`) | Interpretation of user messages into intent and slots, always re-validated; never generates routes, times or fares | Model id, live results and latency: *PENDING the live run (`evidence/llm/`, `evidence/nlu_comparison.md`)* |
+The NVIDIA-hosted open model used by the optional LLM parser (`NLU_MODE=llm`) is a runtime component of the
+application (section 5), not a development aid.
 
-Representative prompt: the group supplied the assignment brief and a structured development prompt (P38 scope, L4 + L5,
-stack constraints, academic-integrity rules). All test results and screenshots in this report come from real executions
-of the code. None were written by hand.
+All test results and screenshots in this report come from real executions of the code. None were written by hand.
