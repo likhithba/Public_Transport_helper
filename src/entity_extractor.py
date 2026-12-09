@@ -192,7 +192,7 @@ class EntityExtractor:
             e.mode = "any"
         elif re.search(r"\b(metro|train|namma metro)\b", t):
             e.mode = "metro"
-        elif re.search(r"\bbus(es)?\b", t):
+        elif re.search(r"\bbus(es)?\b(?!\s+(station|stand)\b)", t):
             e.mode = "bus"
 
         if re.search(r"\b(cheapest|cheaper|cheap|low(est)? fare|budget|least expensive|lowest cost)\b", t):
@@ -204,7 +204,7 @@ class EntityExtractor:
             e.optimise = "fastest"
 
     # ------------------------------------------------------------ main
-    def extract(self, text: str) -> Entities:
+    def extract(self, text: str, awaiting: Optional[str] = None) -> Entities:
         t = normalise(text)
         e = Entities()
         spans = self._find_stops(t)
@@ -227,6 +227,11 @@ class EntityExtractor:
             elif e.source is None and e.destination is None and len(e.unassigned_stops) >= 2:
                 e.source, e.destination = e.unassigned_stops[0], e.unassigned_stops[1]
                 e.unassigned_stops = e.unassigned_stops[2:]
+            elif len(e.unassigned_stops) == 1 and awaiting in ("source", "destination"):
+                if awaiting == "source" and e.source is None:
+                    e.source = e.unassigned_stops.pop(0)
+                elif awaiting == "destination" and e.destination is None:
+                    e.destination = e.unassigned_stops.pop(0)
         e.unknown_locations = self._unknown_places(t, spans)
         self._extract_time(t, e)
         self._extract_prefs(t, e)
