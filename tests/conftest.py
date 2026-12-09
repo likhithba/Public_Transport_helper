@@ -15,6 +15,8 @@ from src.schedule_service import ScheduleService  # noqa: E402
 def demo_clock(monkeypatch):
     # fixed clock -> 'now' / 'next bus' results are reproducible
     monkeypatch.setenv("TRANSPORT_DEMO_NOW", "08:00")
+    # tests never call the network: rules mode unless a test injects a FakeLLM
+    monkeypatch.setenv("NLU_MODE", "rules")
 
 
 @pytest.fixture(scope="session")

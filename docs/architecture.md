@@ -9,8 +9,12 @@ flowchart LR
 
     subgraph CORE ["L1-L3 Conversation core"]
         CM --> IV["Input validation<br/>validators.validate_user_input"]
-        IV --> EE["EntityExtractor<br/>stops, time, preferences"]
-        IV --> IC["IntentClassifier<br/>weighted rules"]
+        IV --> NS{"NLU_MODE"}
+        NS -- "rules (default)" --> EE["EntityExtractor<br/>stops, time, preferences"]
+        NS -- "rules (default)" --> IC["IntentClassifier<br/>weighted rules"]
+        NS -- "llm" --> LP["LLM parser (llm_nlu)<br/>JSON -> validate stops, time, prefs"]
+        LP -- "any failure: fallback" --> EE
+        LP --> DM
         EE --> DM["DialogueManager<br/>slot filling + decision engine"]
         IC --> DM
         DM --> RG["ResponseGenerator<br/>templates + output validation"]
@@ -25,13 +29,16 @@ flowchart LR
 
     subgraph L5 ["L5 Persistent memory"]
         MM["MemoryManager"]
-        DB[("SQLite<br/>sessions, messages,<br/>journey_state, journey_history,<br/>tool_calls")]
+        DB[("SQLite<br/>sessions, messages,<br/>journey_state, journey_history,<br/>tool_calls, llm_calls")]
         MM <--> DB
     end
 
     DM -- "READ state" --> MM
     DM -- "intent-driven calls" --> TR
     TR -- "audit log" --> MM
+    LP <-- "HTTPS, timeout 15 s" --> NV["NVIDIA OpenAI-compatible endpoint<br/>(NvidiaLLMClient, optional key)"]
+    MM -- "build_llm_context" --> LP
+    LP -- "log_llm_call" --> MM
     RS --> CSV[("Synthetic CSV dataset<br/>stops, routes, route_stops, trips")]
     SS --> CSV
     RG --> CM
@@ -46,10 +53,17 @@ flowchart TD
     A["User message"] --> B{"validate_user_input<br/>empty / too long / no content?"}
     B -- invalid --> E0["Controlled error reply"]
     B -- ok --> C["Normalise text"]
-    C --> D["EntityExtractor: stops, unknown places,<br/>time + depart/arrive, mode, optimise"]
-    D --> F[("READ journey_state<br/>from SQLite")]
-    F --> G["IntentClassifier<br/>(uses awaiting slot from state)"]
+    C --> F[("READ journey_state<br/>from SQLite")]
+    F --> NM{"NLU_MODE"}
+    NM -- rules --> D["EntityExtractor: stops, unknown places,<br/>time + depart/arrive, mode, optimise"]
+    D --> G["IntentClassifier<br/>(uses awaiting slot from state)"]
+    NM -- llm --> L1[("build_llm_context:<br/>frame + last 4 turns")]
+    L1 --> L2["NVIDIA LLM -> JSON"]
+    L2 --> L3{"JSON valid, intent allowed?<br/>stops via resolve_stop,<br/>time via validate_time"}
+    L3 -- "no / timeout / no key" --> D
+    L3 -- yes --> LG[("log_llm_call")]
     G --> H{"Intent"}
+    LG --> H
     H -- greeting/help --> R0["Template reply"]
     H -- unsupported --> R1["Refuse: booking, live data, weather"]
     H -- recall_journey --> R2[("READ journey_history")]
@@ -81,6 +95,10 @@ flowchart TD
     T2 -.-> TL
     T3 -.-> TL
 ```
+In LLM mode the model only interprets the message; every value it returns is re-validated and route/schedule facts
+still come only from the tools, so the model cannot invent transport data. Any LLM failure (no key, timeout, invalid
+JSON, unknown intent) falls back to the rule-based parser and is logged in `llm_calls`.
+
 Tool failures (exceptions) are caught by `ToolRegistry.call` and logged with status `error`. The dialogue manager then
 replies "the … service failed" and keeps the context. Any other unexpected exception is caught in
 `ConversationManager.handle`.
