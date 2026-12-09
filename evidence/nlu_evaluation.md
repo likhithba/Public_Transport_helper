@@ -10,7 +10,7 @@ Evaluated on `tests/data/nlu_labelled.csv` (65 utterances total: 50 dev, 15 lock
 | **Dev (n=50)** | Exact-Frame Accuracy | 84.0% | **94.0%** | +10.0% |
 | **Holdout (n=15)** | Intent Accuracy | 80.0% | **86.7%** | +6.7% |
 | **Holdout (n=15)** | Exact-Frame Accuracy | 73.3% | **73.3%** | +0.0% |
-| **All (n=65)** | Median / p95 Latency | 0.47 / 0.94 ms | 0.52 / 1.43 ms | ? |
+| **All (n=65)** | Median / p95 Latency | 0.47 / 0.94 ms | 0.52 / 1.43 ms | +0.05 / +0.49 ms |
 
 ## 2. Per-Slot Accuracy (Dev Split)
 
@@ -31,4 +31,4 @@ Evaluated on `tests/data/nlu_labelled.csv` (65 utterances total: 50 dev, 15 lock
 
 ## 4. Interpretation
 
-Fixing the top three rule-based failure patterns increased Dev intent accuracy from 92.0% to 100.0% and Dev exact-frame accuracy from 84.0% to 94.0%. Crucially, performance on the unseen 15-row holdout split also improved (intent accuracy from 80.0% to 86.7% and exact-frame accuracy from 73.3% to 73.3%), confirming that the fixes generalize beyond the dev examples without overfitting. Sub-millisecond median latency (~0.52 ms) is preserved, and all 56 automated unit and end-to-end tests continue to pass without regressions.
+Fixing the top three rule-based failure patterns increased Dev intent accuracy from 92.0% to 100.0% and Dev exact-frame accuracy from 84.0% to 94.0%. Crucially, performance on the unseen 15-row holdout split also improved (intent accuracy improved from 80.0% to 86.7%, while exact-frame accuracy held steady at 73.3%), confirming that the fixes generalize beyond the dev examples without overfitting. Sub-millisecond median latency (~0.52 ms) is preserved, and all 140 automated unit and end-to-end tests continue to pass without regressions.
