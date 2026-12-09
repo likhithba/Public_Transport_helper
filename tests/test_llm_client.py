@@ -90,3 +90,96 @@ def test_nvidia_client_handles_api_error(monkeypatch):
 
     assert result.ok is False
     assert "TimeoutError" in result.error
+
+def test_nvidia_client_retries_invalid_json(monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-key")
+    monkeypatch.setenv("NVIDIA_BASE_URL", "https://example.com/v1")
+    monkeypatch.setenv("NVIDIA_MODEL", "test-model")
+
+    responses = [
+        "Invalid JSON",
+        '{"intent": "greeting"}',
+    ]
+
+    class FakeCompletions:
+        def __init__(self):
+            self.call_count = 0
+
+        def create(self, **kwargs):
+            content = responses[self.call_count]
+            self.call_count += 1
+
+            return SimpleNamespace(
+                choices=[
+                    SimpleNamespace(
+                        message=SimpleNamespace(content=content)
+                    )
+                ]
+            )
+
+    fake_completions = FakeCompletions()
+
+    class FakeOpenAI:
+        def __init__(self, **kwargs):
+            self.chat = SimpleNamespace(
+                completions=fake_completions
+            )
+
+    monkeypatch.setattr(llm_client, "OpenAI", FakeOpenAI)
+
+    client = NvidiaLLMClient()
+    result = client.complete_json("system", "user")
+
+    assert result.ok is True
+    assert result.text == '{"intent": "greeting"}'
+    assert fake_completions.call_count == 2
+
+def test_nvidia_client_uses_configured_timeout(monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-key")
+    monkeypatch.setenv("NVIDIA_BASE_URL", "https://example.com/v1")
+    monkeypatch.setenv("NVIDIA_MODEL", "test-model")
+    monkeypatch.setenv("LLM_TIMEOUT_S", "25")
+
+    captured_kwargs = {}
+
+    class FakeOpenAI:
+        def __init__(self, **kwargs):
+            captured_kwargs.update(kwargs)
+
+    monkeypatch.setattr(llm_client, "OpenAI", FakeOpenAI)
+
+    client = NvidiaLLMClient()
+
+    assert client.available() is True
+    assert captured_kwargs["timeout"] == 25.0
+
+
+
+
+
+def test_nvidia_client_handles_http_429(monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-key")
+    monkeypatch.setenv("NVIDIA_BASE_URL", "https://example.com/v1")
+    monkeypatch.setenv("NVIDIA_MODEL", "test-model")
+
+    class RateLimitError(Exception):
+        """Simulates an HTTP 429 rate-limit exception."""
+
+    class FakeCompletions:
+        def create(self, **kwargs):
+            raise RateLimitError("429 Rate limit exceeded")
+
+    class FakeOpenAI:
+        def __init__(self, **kwargs):
+            self.chat = SimpleNamespace(
+                completions=FakeCompletions()
+            )
+
+    monkeypatch.setattr(llm_client, "OpenAI", FakeOpenAI)
+
+    client = NvidiaLLMClient()
+    result = client.complete_json("system", "user")
+
+    assert result.ok is False
+    assert "RateLimitError" in result.error
+    assert "429" in result.error

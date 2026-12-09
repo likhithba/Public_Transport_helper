@@ -83,4 +83,35 @@ def test_get_route_details_returns_route_information(routes):
 def test_get_route_details_unknown_route_returns_none(routes):
     assert routes.get_route_details("INVALID") is None
 
+def test_resolve_hosa_road_stop_and_aliases(routes):
+    assert routes.resolve_stop("Hosa Road").stop_id == "HOS"
+    assert routes.resolve_stop("hosa road bangalore").stop_id == "HOS"
+
+
+def test_resolve_bommasandra_stop_and_aliases(routes):
+    assert routes.resolve_stop("Bommasandra").stop_id == "BOM2"
+    assert routes.resolve_stop("bommasandra bangalore").stop_id == "BOM2"
+
+
+def test_b107_route_from_hosa_road_to_bommasandra(routes):
+    opts = routes.find_routes("HOS", "BOM2")
+
+    assert opts
+    assert any(
+        leg["route_short"] == "B107"
+        for option in opts
+        for leg in option["legs"]
+    )
+
+
+def test_b107_route_reverse_direction(routes):
+    opts = routes.find_routes("BOM2", "HOS")
+
+    assert opts
+    assert any(
+        leg["route_short"] == "B107"
+        for option in opts
+        for leg in option["legs"]
+    )
+
 

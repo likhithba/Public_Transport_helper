@@ -63,10 +63,12 @@
 - YPR (Yeshwanthpur) -> BOM2 (Bommasandra)
 - YPR (Yeshwanthpur) -> HOS (Hosa Road)
 
+
 ## Interpretation
 
 Reachability measures whether the current routing algorithm can find a journey, not merely whether a stop appears on a route.
-
 The before comparison reconstructs the previous network by excluding the B107 route and its two newly introduced stops.
-
+The network had 100% reachability before the extension, with all 306 ordered stop pairs reachable. After adding B107 and the two new stops, 344 of 380 ordered pairs were reachable, reducing overall reachability to 90.53%.
+The new B107 route connects Hosa Road and Bommasandra through Electronic City, adding 38 reachable journeys compared with the previous network. However, 36 ordered journeys became unreachable because the new route's endpoints are not sufficiently connected to the wider network.
+This experiment shows that adding stops and routes increases network size but does not necessarily improve overall connectivity. Future improvements should focus on connecting the new endpoints to existing transport hubs.
 All dataset values are synthetic demonstration data.
