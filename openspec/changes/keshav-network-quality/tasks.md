@@ -39,5 +39,4 @@
 - [x] 8.1 Cross-module review of `src/validators.py` → `docs/reviews/keshav_review.md` (template in `CONTRIBUTIONS.md`)
 - [ ] 8.2 `docs/contrib/keshav.md`: report paragraph (what you built, evidence, challenge resolved in your own words), commit IDs, your individual AI-use declaration
 - [ ] 8.3 Rehearse your video segment (≈3 min: generator, `find_routes`, live coverage run, LLM client smoke test, your tests)
-- [ ] 8.4 Answer viva Q12–16 out loud without notes; add 3 more questions about your new code (incl. the LLM client) to `docs/contrib/keshav.md`
 

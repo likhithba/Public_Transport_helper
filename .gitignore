@@ -11,3 +11,4 @@ database/*.db
 evidence/*.db
 *.db-journal
 report/_report.html
+evidence/llm/*.db

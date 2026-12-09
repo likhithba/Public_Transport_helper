@@ -35,4 +35,3 @@
 - [x] 8.1 Cross-module review of `src/dialogue_manager.py` → `docs/reviews/ramesh_review.md`
 - [x] 8.2 `docs/contrib/ramesh.md`: report paragraph, challenge resolved in your own words, commit IDs, your individual AI-use declaration
 - [ ] 8.3 Rehearse your video segment (≈3 min: negative inputs live, eval before/after, rules vs LLM comparison, `run_evidence.py`)
-- [ ] 8.4 Answer viva Q21–24 out loud without notes; add 3 more questions about your new code (incl. the prompt and fallback) to `docs/contrib/ramesh.md`

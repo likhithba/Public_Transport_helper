@@ -198,6 +198,15 @@ in the URL, so a page reload or server restart resumes the same conversation.
 invalid time, unsupported requests (booking, live data, weather), no route for a mode (with a check of other modes),
 no schedule (with the first departure of the day), tool exceptions, and a last-resort handler in `ConversationManager`.
 
+**Optional LLM parser (`NLU_MODE=llm`).** When enabled, `ConversationManager` builds a context from memory
+(`build_llm_context`: current frame with stop names plus the last four turns), sends it with the message to an open
+model on NVIDIA's OpenAI-compatible endpoint (`NvidiaLLMClient`, 15 s timeout), and parses the JSON reply in
+`llm_nlu.parse`. Every returned value is re-validated (stops through `resolve_stop`, time through `validate_time`,
+preferences through `validate_preference`), so a hallucinated stop is reported as unknown and never stored. Any failure
+(no key, timeout, invalid JSON, unknown intent) falls back to the rule-based parser. Each call is logged in the
+`llm_calls` table, and the reply records which parser was used. Route, schedule and fare facts still come only from the
+L4 tools, and the rule-based parser remains the default, so the application runs without any API key.
+
 # 6. Executed scenarios (actual outputs)
 
 All outputs below come from real executions. Full unedited transcripts with entities, every tool call, latency and the
@@ -227,7 +236,9 @@ is decided automatically from the real reply and state.
 * Rule-based NLU: phrasings outside the cue patterns can be misread. A single place without a cue is taken as the
   destination, and a bare hour 1–6 is assumed to be PM.
 * "Next bus" always searches from the current (demo) clock and switches the mode to bus.
-* Small synthetic network (18 stops, 9 routes, one timetable for all days), at most one transfer, simulated fares.
+* Small synthetic network (20 stops, 10 routes, one timetable for all days), at most one transfer, simulated fares;
+  36 of 380 stop pairs have no route within one transfer (`evidence/network_coverage.md`).
+* LLM mode needs internet and a free NVIDIA key, adds network latency per turn and depends on free-tier limits.
 * No real-time data, delays, holidays or booking. Not connected to any official service.
 * Single-user local SQLite with no authentication. A cloud-synced folder (OneDrive) can lock the database file.
 
@@ -267,7 +278,9 @@ course handout L1–L8.
 
 | Tool | Purpose | Parts assisted / generated | What the group changed, tested and verified |
 |---|---|---|---|
-| Claude (Anthropic), AI coding assistant | Requirement analysis, architecture design, code generation, debugging, test design, documentation drafting | Initial version of all source modules, tests, evidence script, Mermaid diagrams, README, docs and this report draft | *PENDING: each member records their review, changes, tests run and commits (see `CONTRIBUTIONS.md`)* |
+| Claude (Anthropic), AI coding assistant | Requirement analysis, architecture design, code generation, debugging, test design, PR review support, documentation drafting | Baseline version of all source modules, tests, evidence script, Mermaid diagrams, README, docs, this report draft, the OpenSpec plan and the LLM integration wiring (`likhith-llm-integration`) | *PENDING: each member records their review, changes, tests run and commits (see `CONTRIBUTIONS.md`)* |
+
+| NVIDIA-hosted open model (`NVIDIA_MODEL`, via build.nvidia.com) | **Runtime component of the app**, not a development aid: optional parser for user messages (`NLU_MODE=llm`) | Interpretation of user messages into intent and slots, always re-validated; never generates routes, times or fares | Model id, live results and latency: *PENDING the live run (`evidence/llm/`, `evidence/nlu_comparison.md`)* |
 
 Representative prompt: the group supplied the assignment brief and a structured development prompt (P38 scope, L4 + L5,
 stack constraints, academic-integrity rules). All test results and screenshots in this report come from real executions

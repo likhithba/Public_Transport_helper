@@ -58,7 +58,29 @@ streamlit run app.py                  # web chat UI → http://localhost:8501
 python cli.py --session demo          # interactive terminal chat
 python -m pytest -q                   # unit + end-to-end tests
 python scripts\run_evidence.py        # executes T01–T10, writes evidence/ (transcripts, results, tool log)
+python scripts\run_evidence.py --nlu llm   # same tests with the NVIDIA LLM parser → evidence/llm/
 ```
+
+## Optional: NVIDIA LLM parser (`NLU_MODE=llm`)
+
+By default the app uses the rule-based parser and needs **no API key**. To let an open model served from NVIDIA's
+OpenAI-compatible endpoint interpret messages instead:
+
+1. Create a free API key at build.nvidia.com (it starts with `nvapi-`).
+2. In your `.env` (never commit it):
+   ```
+   NLU_MODE=llm
+   NVIDIA_API_KEY=nvapi-...
+   NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
+   NVIDIA_MODEL=<model id agreed by the team>
+   LLM_TIMEOUT_S=15
+   ```
+3. Run `streamlit run app.py`. The sidebar shows which parser answered each turn.
+
+The model only turns the message into JSON (intent, stops, time, preferences). Every value is re-validated against the
+stop list and validators, and routes, times and fares still come only from the tools, so the model cannot invent
+transport data. If there is no key, a timeout, invalid JSON or an unknown intent, the turn falls back to the rules and
+the reason is logged in the `llm_calls` table.
 The UI keeps the session ID in the URL (`?session=...`). Reload the page or restart Streamlit with
 the same URL, and the conversation continues from SQLite.
 
@@ -100,7 +122,7 @@ docs/  report/  evidence/  CONTRIBUTIONS.md  STREAM_LINK.txt  DEVLOG.md
 
 ## Tests
 
-`python -m pytest -q` runs 51 tests: unit tests per module, end-to-end tests for UC1–UC5, negative tests,
+`python -m pytest -q` runs 127 tests (no network needed; LLM tests use a `FakeLLM`): unit tests per module, end-to-end tests for UC1–UC5, negative tests,
 a simulated tool failure and a Streamlit UI round trip. `scripts/run_evidence.py` produces the D4 table in
 [`evidence/test_results.md`](evidence/test_results.md) from real executions.
 
@@ -108,7 +130,10 @@ a simulated tool failure and a Streamlit UI round trip. `scripts/run_evidence.py
 
 * Rule-based NLU: paraphrases outside the cue-word patterns may be misread. Example: a single place
   with no "from"/"to" cue is treated as the destination. A bare hour 1–6 is assumed to be PM.
-* Small synthetic network (18 stops, 9 routes, both directions, one timetable for all days). At most one transfer.
+* Small synthetic network (20 stops, 10 routes, both directions, one timetable for all days). At most one transfer, so
+  36 of 380 stop pairs (to/from Bommasandra and Hosa Road) have no route (`evidence/network_coverage.md`).
+* LLM mode needs internet and a key, adds network latency per turn, and depends on the free tier's limits;
+  the rule-based parser remains the default and the fallback.
 * No real-time data, delays, holidays or booking.
 * "next bus" always searches from the current (demo) clock and sets the mode to bus.
 * Single-user local SQLite. Sessions are not authenticated.

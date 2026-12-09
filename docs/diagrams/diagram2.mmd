@@ -2,10 +2,17 @@ flowchart TD
     A["User message"] --> B{"validate_user_input<br/>empty / too long / no content?"}
     B -- invalid --> E0["Controlled error reply"]
     B -- ok --> C["Normalise text"]
-    C --> D["EntityExtractor: stops, unknown places,<br/>time + depart/arrive, mode, optimise"]
-    D --> F[("READ journey_state<br/>from SQLite")]
-    F --> G["IntentClassifier<br/>(uses awaiting slot from state)"]
+    C --> F[("READ journey_state<br/>from SQLite")]
+    F --> NM{"NLU_MODE"}
+    NM -- rules --> D["EntityExtractor: stops, unknown places,<br/>time + depart/arrive, mode, optimise"]
+    D --> G["IntentClassifier<br/>(uses awaiting slot from state)"]
+    NM -- llm --> L1[("build_llm_context:<br/>frame + last 4 turns")]
+    L1 --> L2["NVIDIA LLM -> JSON"]
+    L2 --> L3{"JSON valid, intent allowed?<br/>stops via resolve_stop,<br/>time via validate_time"}
+    L3 -- "no / timeout / no key" --> D
+    L3 -- yes --> LG[("log_llm_call")]
     G --> H{"Intent"}
+    LG --> H
     H -- greeting/help --> R0["Template reply"]
     H -- unsupported --> R1["Refuse: booking, live data, weather"]
     H -- recall_journey --> R2[("READ journey_history")]

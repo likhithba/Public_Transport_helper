@@ -4,8 +4,12 @@ flowchart LR
 
     subgraph CORE ["L1-L3 Conversation core"]
         CM --> IV["Input validation<br/>validators.validate_user_input"]
-        IV --> EE["EntityExtractor<br/>stops, time, preferences"]
-        IV --> IC["IntentClassifier<br/>weighted rules"]
+        IV --> NS{"NLU_MODE"}
+        NS -- "rules (default)" --> EE["EntityExtractor<br/>stops, time, preferences"]
+        NS -- "rules (default)" --> IC["IntentClassifier<br/>weighted rules"]
+        NS -- "llm" --> LP["LLM parser (llm_nlu)<br/>JSON -> validate stops, time, prefs"]
+        LP -- "any failure: fallback" --> EE
+        LP --> DM
         EE --> DM["DialogueManager<br/>slot filling + decision engine"]
         IC --> DM
         DM --> RG["ResponseGenerator<br/>templates + output validation"]
@@ -20,13 +24,16 @@ flowchart LR
 
     subgraph L5 ["L5 Persistent memory"]
         MM["MemoryManager"]
-        DB[("SQLite<br/>sessions, messages,<br/>journey_state, journey_history,<br/>tool_calls")]
+        DB[("SQLite<br/>sessions, messages,<br/>journey_state, journey_history,<br/>tool_calls, llm_calls")]
         MM <--> DB
     end
 
     DM -- "READ state" --> MM
     DM -- "intent-driven calls" --> TR
     TR -- "audit log" --> MM
+    LP <-- "HTTPS, timeout 15 s" --> NV["NVIDIA OpenAI-compatible endpoint<br/>(NvidiaLLMClient, optional key)"]
+    MM -- "build_llm_context" --> LP
+    LP -- "log_llm_call" --> MM
     RS --> CSV[("Synthetic CSV dataset<br/>stops, routes, route_stops, trips")]
     SS --> CSV
     RG --> CM

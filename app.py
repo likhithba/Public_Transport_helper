@@ -77,6 +77,24 @@ with st.sidebar:
     with st.expander("Raw journey_state (SQLite)"):
         st.json({k: v for k, v in state.items() if k != "last_results"})
 
+    st.subheader("Language understanding")
+    if cm.nlu_mode == "llm":
+        model = getattr(cm.llm_client, "model", None) or "not configured"
+        st.markdown(f"Mode: **LLM** (`{model}`) with rule-based fallback")
+        stats = cm.memory.llm_stats(sid)
+        llm_calls = cm.memory.get_llm_calls(sid)
+        if llm_calls:
+            last = llm_calls[-1]
+            if last["used_fallback"]:
+                st.markdown(f"Last turn: **rules (fallback)** · `{last['error']}`")
+            else:
+                st.markdown(f"Last turn: **LLM** · {last['latency_ms']} ms")
+            med = stats["llm_latency_median_ms"]
+            st.caption(f"{stats['llm_calls']} LLM call(s) · {stats['llm_fallbacks']} fallback(s)"
+                       + (f" · median {med} ms" if med is not None else ""))
+    else:
+        st.markdown("Mode: **rules** (set `NLU_MODE=llm` in `.env` to use the NVIDIA model)")
+
     st.subheader("Tool calls (L4)")
     calls = cm.memory.get_tool_calls(sid)[-8:]
     if not calls:

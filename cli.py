@@ -30,6 +30,12 @@ def run_turn(cm, sid, text, lines):
     lines.append(f"**User:** {text if text else '<empty>'}\n")
     lines.append(f"**Assistant:**\n\n{reply.text}\n")
     lines.append(f"- intent: `{reply.intent}` (confidence {reply.confidence}) · action: `{reply.action}`")
+    nlu = f"- parser: `{reply.nlu_source}`"
+    if reply.nlu_source == "llm" or reply.fallback_reason:
+        nlu += f" ({reply.nlu_latency_ms} ms)"
+    if reply.fallback_reason:
+        nlu += f" · fell back to rules: `{reply.fallback_reason}`"
+    lines.append(nlu)
     if reply.entities:
         lines.append(f"- entities: `{json.dumps(reply.entities)}`")
     for c in reply.tool_calls:
@@ -47,9 +53,11 @@ def main(argv=None):
     ap.add_argument("--script", help="file with one user message per line")
     ap.add_argument("--out", help="write a markdown transcript here")
     ap.add_argument("--db", default=None, help="SQLite path (default database/conversation_memory.db)")
+    ap.add_argument("--nlu", choices=["rules", "llm"], default=None,
+                    help="parser to use (default: NLU_MODE from .env, else rules)")
     a = ap.parse_args(argv)
 
-    cm = ConversationManager(a.db) if a.db else ConversationManager()
+    cm = ConversationManager(a.db, nlu_mode=a.nlu)
     sid = cm.start_session(a.session)
     lines = [f"# Transcript - session `{sid}`",
              f"Recorded {datetime.now().isoformat(timespec='seconds')} by cli.py (real execution, unedited).",
@@ -73,6 +81,7 @@ def main(argv=None):
                 break
             r = run_turn(cm, sid, text, lines)
             print(f"Bot: {r.text}")
+            print(f"   [parser] {r.nlu_source}" + (f" (fallback: {r.fallback_reason})" if r.fallback_reason else ""))
             for c in r.tool_calls:
                 print(f"   [tool] {c['tool']} ok={c['ok']} ({c['latency_ms']} ms)")
 
