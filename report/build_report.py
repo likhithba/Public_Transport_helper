@@ -47,6 +47,21 @@ def test_table() -> str:
     return f"*{run}*\n\n" + "\n".join(rows) + f"\n\n{summary}\n"
 
 
+def llm_summary() -> str:
+    f = EV / "llm" / "test_results.md"
+    if not f.exists():
+        return "*LLM-mode evidence not generated yet (run `scripts/run_evidence.py --nlu llm`).*"
+    md = f.read_text(encoding="utf-8").splitlines()
+    rows = [l for l in md if l.startswith("|")]
+    keep = [rows[0], rows[1]] + rows[2:]
+    slim = []
+    for r in keep:
+        c = [x.strip() for x in r.strip("|").split("|")]
+        slim.append("| " + " | ".join([c[0], c[1], c[6], c[7]]) + " |")
+    extra = [l for l in md if l.startswith("**Summary") or l.startswith("**LLM parser") or l.startswith("Fallback")]
+    return "\n".join(slim) + "\n\n" + "\n\n".join(extra) + "\n"
+
+
 def scenario_excerpts() -> str:
     out = []
     names = {"T01": "UC1", "T02": "UC2", "T03": "UC3", "T04": "UC4", "T05": "UC5"}
@@ -91,7 +106,8 @@ def main():
     src = (HERE / "report_src.md").read_text(encoding="utf-8")
     src = (src.replace("{{DATE}}", date.today().isoformat())
               .replace("{{TEST_TABLE}}", test_table())
-              .replace("{{SCENARIO_EXCERPTS}}", scenario_excerpts()))
+              .replace("{{SCENARIO_EXCERPTS}}", scenario_excerpts())
+              .replace("{{LLM_SUMMARY}}", llm_summary()))
     (HERE / "_build.md").write_text(src, encoding="utf-8")
     (HERE / "_style.css").write_text(CSS, encoding="utf-8")
     html = HERE / "_report.html"
