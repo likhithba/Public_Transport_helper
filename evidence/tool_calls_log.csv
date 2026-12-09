@@ -1,49 +1,49 @@
 id,session_id,turn,tool_name,args_json,status,result_json,latency_ms,ts
-1,evidence-t01,1,validate_departure_time,"{""time_min"": 510, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 510, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T12:50:23
-2,evidence-t01,1,validate_preference,"{""mode"": ""bus"", ""optimise"": null}",ok,"{""ok"": true, ""value"": {""mode"": ""bus""}, ""error"": null, ""details"": {}}",0.01,2026-12-09T12:50:23
-3,evidence-t01,1,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""bus""}",ok,"{""count"": 4}",0.31,2026-12-09T12:50:23
-4,evidence-t01,1,find_trips,"{""options"": ""<4 items>"", ""time_min"": 510, ""time_type"": ""depart""}",ok,"{""count"": 7}",0.1,2026-12-09T12:50:23
-5,evidence-t01,1,compare_routes,"{""itineraries"": ""<7 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 7}",0.09,2026-12-09T12:50:23
-6,evidence-t02,3,validate_departure_time,"{""time_min"": 480, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 480, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T12:50:23
-7,evidence-t02,3,find_routes,"{""source"": ""MAJ"", ""destination"": ""WHF"", ""mode"": ""any""}",ok,"{""count"": 6}",0.7,2026-12-09T12:50:23
-8,evidence-t02,3,find_trips,"{""options"": ""<6 items>"", ""time_min"": 480, ""time_type"": ""depart""}",ok,"{""count"": 11}",0.16,2026-12-09T12:50:23
-9,evidence-t02,3,compare_routes,"{""itineraries"": ""<11 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 11}",0.03,2026-12-09T12:50:23
-10,evidence-t03,2,validate_departure_time,"{""time_min"": 480, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 480, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T12:50:23
-11,evidence-t03,2,validate_preference,"{""mode"": ""bus"", ""optimise"": null}",ok,"{""ok"": true, ""value"": {""mode"": ""bus""}, ""error"": null, ""details"": {}}",0.01,2026-12-09T12:50:23
-12,evidence-t03,2,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""bus""}",ok,"{""count"": 4}",0.28,2026-12-09T12:50:23
-13,evidence-t03,2,find_trips,"{""options"": ""<4 items>"", ""time_min"": 480, ""time_type"": ""depart""}",ok,"{""count"": 6}",0.07,2026-12-09T12:50:23
-14,evidence-t03,3,validate_departure_time,"{""time_min"": 540, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 540, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T12:50:23
-15,evidence-t03,3,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""bus""}",ok,"{""count"": 4}",0.27,2026-12-09T12:50:23
-16,evidence-t03,3,find_trips,"{""options"": ""<4 items>"", ""time_min"": 540, ""time_type"": ""depart""}",ok,"{""count"": 6}",0.08,2026-12-09T12:50:23
-17,evidence-t03,3,compare_routes,"{""itineraries"": ""<6 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 6}",0.01,2026-12-09T12:50:23
-18,evidence-t03,4,find_routes,"{""source"": ""MAJ"", ""destination"": ""WHF"", ""mode"": ""bus""}",ok,"{""count"": 1}",0.46,2026-12-09T12:50:23
-19,evidence-t03,4,find_trips,"{""options"": ""<1 items>"", ""time_min"": 540, ""time_type"": ""depart""}",ok,"{""count"": 2}",0.03,2026-12-09T12:50:23
-20,evidence-t03,4,compare_routes,"{""itineraries"": ""<2 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 2}",0.01,2026-12-09T12:50:23
-21,evidence-t04,1,validate_departure_time,"{""time_min"": 510, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 510, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T12:50:23
-22,evidence-t04,1,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""any""}",ok,"{""count"": 8}",0.58,2026-12-09T12:50:23
-23,evidence-t04,1,find_trips,"{""options"": ""<8 items>"", ""time_min"": 510, ""time_type"": ""depart""}",ok,"{""count"": 13}",0.17,2026-12-09T12:50:23
-24,evidence-t04,1,compare_routes,"{""itineraries"": ""<13 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 13}",0.02,2026-12-09T12:50:23
-25,evidence-t04,2,validate_preference,"{""mode"": ""metro"", ""optimise"": ""cheapest""}",ok,"{""ok"": true, ""value"": {""mode"": ""metro"", ""optimise"": ""cheapest""}, ""error"": null, ""details"": {}}",0.01,2026-12-09T12:50:23
-26,evidence-t04,2,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""metro""}",ok,"{""count"": 1}",0.11,2026-12-09T12:50:23
-27,evidence-t04,2,find_trips,"{""options"": ""<1 items>"", ""time_min"": 510, ""time_type"": ""depart""}",ok,"{""count"": 2}",0.08,2026-12-09T12:50:23
-28,evidence-t04,2,compare_routes,"{""itineraries"": ""<2 items>"", ""optimise"": ""cheapest"", ""time_type"": ""depart""}",ok,"{""count"": 2}",0.02,2026-12-09T12:50:23
-29,evidence-t04,3,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""metro""}",ok,"{""count"": 1}",0.07,2026-12-09T12:50:23
-30,evidence-t04,3,find_trips,"{""options"": ""<1 items>"", ""time_min"": 510, ""time_type"": ""depart""}",ok,"{""count"": 2}",0.05,2026-12-09T12:50:23
-31,evidence-t04,3,compare_routes,"{""itineraries"": ""<2 items>"", ""optimise"": ""cheapest"", ""time_type"": ""depart""}",ok,"{""count"": 2}",0.02,2026-12-09T12:50:23
-32,evidence-t05,1,validate_departure_time,"{""time_min"": 1080, ""time_type"": ""arrive""}",ok,"{""ok"": true, ""value"": {""minutes"": 1080, ""time_type"": ""arrive""}, ""error"": null}",0.01,2026-12-09T12:50:23
-33,evidence-t05,1,find_routes,"{""source"": ""HSR"", ""destination"": ""WHF"", ""mode"": ""any""}",ok,"{""count"": 4}",0.22,2026-12-09T12:50:23
-34,evidence-t05,1,find_trips,"{""options"": ""<4 items>"", ""time_min"": 1080, ""time_type"": ""arrive""}",ok,"{""count"": 8}",1.35,2026-12-09T12:50:23
-35,evidence-t05,1,compare_routes,"{""itineraries"": ""<8 items>"", ""optimise"": ""fastest"", ""time_type"": ""arrive""}",ok,"{""count"": 8}",0.02,2026-12-09T12:50:23
-36,evidence-t06,1,validate_departure_time,"{""time_min"": 540, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 540, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T12:50:23
-37,evidence-t07,3,validate_departure_time,"{""time_min"": 555, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 555, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T12:50:23
-38,evidence-t07,3,find_routes,"{""source"": ""MAJ"", ""destination"": ""WHF"", ""mode"": ""any""}",ok,"{""count"": 6}",0.62,2026-12-09T12:50:23
-39,evidence-t07,3,find_trips,"{""options"": ""<6 items>"", ""time_min"": 555, ""time_type"": ""depart""}",ok,"{""count"": 11}",0.14,2026-12-09T12:50:23
-40,evidence-t07,3,compare_routes,"{""itineraries"": ""<11 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 11}",0.02,2026-12-09T12:50:23
-41,evidence-t08,1,validate_departure_time,"{""time_min"": 1410, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 1410, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T12:50:23
-42,evidence-t08,1,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""any""}",ok,"{""count"": 8}",0.76,2026-12-09T12:50:23
-43,evidence-t08,1,find_trips,"{""options"": ""<8 items>"", ""time_min"": 1410, ""time_type"": ""depart""}",ok,"{""count"": 0}",0.07,2026-12-09T12:50:23
-44,evidence-t08,1,find_trips,"{""options"": ""<8 items>"", ""time_min"": 0, ""time_type"": ""depart""}",ok,"{""count"": 13}",0.29,2026-12-09T12:50:23
-45,evidence-t09,1,validate_departure_time,"{""time_min"": 540, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 540, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T12:50:23
-46,evidence-t09,1,validate_preference,"{""mode"": ""metro"", ""optimise"": null}",ok,"{""ok"": true, ""value"": {""mode"": ""metro""}, ""error"": null, ""details"": {}}",0.01,2026-12-09T12:50:23
-47,evidence-t09,1,find_routes,"{""source"": ""HEB"", ""destination"": ""AIR"", ""mode"": ""metro""}",ok,"{""count"": 0}",0.02,2026-12-09T12:50:23
-48,evidence-t09,1,find_routes,"{""source"": ""HEB"", ""destination"": ""AIR"", ""mode"": ""any""}",ok,"{""count"": 1}",0.06,2026-12-09T12:50:23
+1,evidence-t01,1,validate_departure_time,"{""time_min"": 510, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 510, ""time_type"": ""depart""}, ""error"": null}",0.02,2026-12-09T16:26:44
+2,evidence-t01,1,validate_preference,"{""mode"": ""bus"", ""optimise"": null}",ok,"{""ok"": true, ""value"": {""mode"": ""bus""}, ""error"": null, ""details"": {}}",0.02,2026-12-09T16:26:44
+3,evidence-t01,1,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""bus""}",ok,"{""count"": 4}",0.93,2026-12-09T16:26:44
+4,evidence-t01,1,find_trips,"{""options"": ""<4 items>"", ""time_min"": 510, ""time_type"": ""depart""}",ok,"{""count"": 7}",0.21,2026-12-09T16:26:44
+5,evidence-t01,1,compare_routes,"{""itineraries"": ""<7 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 7}",0.05,2026-12-09T16:26:44
+6,evidence-t02,3,validate_departure_time,"{""time_min"": 480, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 480, ""time_type"": ""depart""}, ""error"": null}",0.02,2026-12-09T16:26:44
+7,evidence-t02,3,find_routes,"{""source"": ""MAJ"", ""destination"": ""WHF"", ""mode"": ""any""}",ok,"{""count"": 6}",0.88,2026-12-09T16:26:44
+8,evidence-t02,3,find_trips,"{""options"": ""<6 items>"", ""time_min"": 480, ""time_type"": ""depart""}",ok,"{""count"": 11}",0.21,2026-12-09T16:26:44
+9,evidence-t02,3,compare_routes,"{""itineraries"": ""<11 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 11}",0.03,2026-12-09T16:26:44
+10,evidence-t03,2,validate_departure_time,"{""time_min"": 480, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 480, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T16:26:44
+11,evidence-t03,2,validate_preference,"{""mode"": ""bus"", ""optimise"": null}",ok,"{""ok"": true, ""value"": {""mode"": ""bus""}, ""error"": null, ""details"": {}}",0.01,2026-12-09T16:26:44
+12,evidence-t03,2,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""bus""}",ok,"{""count"": 4}",0.42,2026-12-09T16:26:44
+13,evidence-t03,2,find_trips,"{""options"": ""<4 items>"", ""time_min"": 480, ""time_type"": ""depart""}",ok,"{""count"": 6}",0.1,2026-12-09T16:26:44
+14,evidence-t03,3,validate_departure_time,"{""time_min"": 540, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 540, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T16:26:44
+15,evidence-t03,3,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""bus""}",ok,"{""count"": 4}",0.5,2026-12-09T16:26:44
+16,evidence-t03,3,find_trips,"{""options"": ""<4 items>"", ""time_min"": 540, ""time_type"": ""depart""}",ok,"{""count"": 6}",0.1,2026-12-09T16:26:44
+17,evidence-t03,3,compare_routes,"{""itineraries"": ""<6 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 6}",0.02,2026-12-09T16:26:44
+18,evidence-t03,4,find_routes,"{""source"": ""MAJ"", ""destination"": ""WHF"", ""mode"": ""bus""}",ok,"{""count"": 1}",0.42,2026-12-09T16:26:44
+19,evidence-t03,4,find_trips,"{""options"": ""<1 items>"", ""time_min"": 540, ""time_type"": ""depart""}",ok,"{""count"": 2}",0.05,2026-12-09T16:26:44
+20,evidence-t03,4,compare_routes,"{""itineraries"": ""<2 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 2}",0.02,2026-12-09T16:26:44
+21,evidence-t04,1,validate_departure_time,"{""time_min"": 510, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 510, ""time_type"": ""depart""}, ""error"": null}",0.02,2026-12-09T16:26:44
+22,evidence-t04,1,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""any""}",ok,"{""count"": 8}",1.34,2026-12-09T16:26:44
+23,evidence-t04,1,find_trips,"{""options"": ""<8 items>"", ""time_min"": 510, ""time_type"": ""depart""}",ok,"{""count"": 13}",0.41,2026-12-09T16:26:44
+24,evidence-t04,1,compare_routes,"{""itineraries"": ""<13 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 13}",0.04,2026-12-09T16:26:44
+25,evidence-t04,2,validate_preference,"{""mode"": ""metro"", ""optimise"": ""cheapest""}",ok,"{""ok"": true, ""value"": {""mode"": ""metro"", ""optimise"": ""cheapest""}, ""error"": null, ""details"": {}}",0.02,2026-12-09T16:26:45
+26,evidence-t04,2,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""metro""}",ok,"{""count"": 1}",0.17,2026-12-09T16:26:45
+27,evidence-t04,2,find_trips,"{""options"": ""<1 items>"", ""time_min"": 510, ""time_type"": ""depart""}",ok,"{""count"": 2}",0.12,2026-12-09T16:26:45
+28,evidence-t04,2,compare_routes,"{""itineraries"": ""<2 items>"", ""optimise"": ""cheapest"", ""time_type"": ""depart""}",ok,"{""count"": 2}",0.03,2026-12-09T16:26:45
+29,evidence-t04,3,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""metro""}",ok,"{""count"": 1}",0.16,2026-12-09T16:26:45
+30,evidence-t04,3,find_trips,"{""options"": ""<1 items>"", ""time_min"": 510, ""time_type"": ""depart""}",ok,"{""count"": 2}",0.13,2026-12-09T16:26:45
+31,evidence-t04,3,compare_routes,"{""itineraries"": ""<2 items>"", ""optimise"": ""cheapest"", ""time_type"": ""depart""}",ok,"{""count"": 2}",0.03,2026-12-09T16:26:45
+32,evidence-t05,1,validate_departure_time,"{""time_min"": 1080, ""time_type"": ""arrive""}",ok,"{""ok"": true, ""value"": {""minutes"": 1080, ""time_type"": ""arrive""}, ""error"": null}",0.01,2026-12-09T16:26:45
+33,evidence-t05,1,find_routes,"{""source"": ""HSR"", ""destination"": ""WHF"", ""mode"": ""any""}",ok,"{""count"": 4}",0.42,2026-12-09T16:26:45
+34,evidence-t05,1,find_trips,"{""options"": ""<4 items>"", ""time_min"": 1080, ""time_type"": ""arrive""}",ok,"{""count"": 8}",3.51,2026-12-09T16:26:45
+35,evidence-t05,1,compare_routes,"{""itineraries"": ""<8 items>"", ""optimise"": ""fastest"", ""time_type"": ""arrive""}",ok,"{""count"": 8}",0.05,2026-12-09T16:26:45
+36,evidence-t06,1,validate_departure_time,"{""time_min"": 540, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 540, ""time_type"": ""depart""}, ""error"": null}",0.02,2026-12-09T16:26:45
+37,evidence-t07,3,validate_departure_time,"{""time_min"": 555, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 555, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T16:26:45
+38,evidence-t07,3,find_routes,"{""source"": ""MAJ"", ""destination"": ""WHF"", ""mode"": ""any""}",ok,"{""count"": 6}",0.83,2026-12-09T16:26:45
+39,evidence-t07,3,find_trips,"{""options"": ""<6 items>"", ""time_min"": 555, ""time_type"": ""depart""}",ok,"{""count"": 11}",0.23,2026-12-09T16:26:45
+40,evidence-t07,3,compare_routes,"{""itineraries"": ""<11 items>"", ""optimise"": ""fastest"", ""time_type"": ""depart""}",ok,"{""count"": 11}",0.02,2026-12-09T16:26:45
+41,evidence-t08,1,validate_departure_time,"{""time_min"": 1410, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 1410, ""time_type"": ""depart""}, ""error"": null}",0.01,2026-12-09T16:26:45
+42,evidence-t08,1,find_routes,"{""source"": ""MAJ"", ""destination"": ""ECY"", ""mode"": ""any""}",ok,"{""count"": 8}",1.44,2026-12-09T16:26:45
+43,evidence-t08,1,find_trips,"{""options"": ""<8 items>"", ""time_min"": 1410, ""time_type"": ""depart""}",ok,"{""count"": 0}",0.14,2026-12-09T16:26:45
+44,evidence-t08,1,find_trips,"{""options"": ""<8 items>"", ""time_min"": 0, ""time_type"": ""depart""}",ok,"{""count"": 13}",0.36,2026-12-09T16:26:45
+45,evidence-t09,1,validate_departure_time,"{""time_min"": 540, ""time_type"": ""depart""}",ok,"{""ok"": true, ""value"": {""minutes"": 540, ""time_type"": ""depart""}, ""error"": null}",0.02,2026-12-09T16:26:45
+46,evidence-t09,1,validate_preference,"{""mode"": ""metro"", ""optimise"": null}",ok,"{""ok"": true, ""value"": {""mode"": ""metro""}, ""error"": null, ""details"": {}}",0.01,2026-12-09T16:26:45
+47,evidence-t09,1,find_routes,"{""source"": ""HEB"", ""destination"": ""AIR"", ""mode"": ""metro""}",ok,"{""count"": 0}",0.06,2026-12-09T16:26:45
+48,evidence-t09,1,find_routes,"{""source"": ""HEB"", ""destination"": ""AIR"", ""mode"": ""any""}",ok,"{""count"": 1}",0.11,2026-12-09T16:26:45
