@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import time
 
@@ -40,7 +41,7 @@ class NvidiaLLMClient(LLMClient):
         )
 
     def complete_json(self, system: str, user: str) -> LLMResponse:
-        """Request a JSON response. Never raises an exception."""
+        """Request a valid JSON object, retrying once if JSON is invalid."""
 
         if not self.available() or self._client is None:
             return LLMResponse(
@@ -52,36 +53,60 @@ class NvidiaLLMClient(LLMClient):
             )
 
         start_time = time.perf_counter()
+        last_error = None
 
-        try:
-            response = self._client.chat.completions.create(
-                model=self.model,
-                messages=[
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-                temperature=0,
-                response_format={"type": "json_object"},
-            )
+        for attempt in range(2):
+            messages = [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ]
 
-            content = response.choices[0].message.content or ""
+            if attempt == 1:
+                messages.append({
+                    "role": "user",
+                    "content": (
+                        "Your previous response was invalid. "
+                        "Return only a valid JSON object."
+                    ),
+                })
 
-            latency_ms = (time.perf_counter() - start_time) * 1000
+            try:
+                response = self._client.chat.completions.create(
+                    model=self.model,
+                    messages=messages,
+                    temperature=0,
+                    response_format={"type": "json_object"},
+                )
 
-            return LLMResponse(
-                text=content,
-                model=self.model,
-                latency_ms=latency_ms,
-                ok=True,
-            )
+                content = response.choices[0].message.content or ""
+                parsed = json.loads(content)
 
-        except Exception as exc:
-            latency_ms = (time.perf_counter() - start_time) * 1000
+                if not isinstance(parsed, dict):
+                    raise ValueError("Response must be a JSON object")
 
-            return LLMResponse(
-                text="",
-                model=self.model,
-                latency_ms=latency_ms,
-                ok=False,
-                error=f"{type(exc).__name__}: {exc}",
-            )
+                return LLMResponse(
+                    text=content,
+                    model=self.model,
+                    latency_ms=(time.perf_counter() - start_time) * 1000,
+                    ok=True,
+                )
+
+            except json.JSONDecodeError as exc:
+                last_error = f"Invalid JSON response: {exc}"
+
+            except Exception as exc:
+                return LLMResponse(
+                    text="",
+                    model=self.model,
+                    latency_ms=(time.perf_counter() - start_time) * 1000,
+                    ok=False,
+                    error=f"{type(exc).__name__}: {exc}",
+                )
+
+        return LLMResponse(
+            text="",
+            model=self.model,
+            latency_ms=(time.perf_counter() - start_time) * 1000,
+            ok=False,
+            error=last_error or "Invalid JSON after retry",
+        )
